@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use App\Models\ServiceOrder;
 use App\Services\QrisPaymentService;
+use App\Support\DemoWebsite;
 use App\Support\ServiceCatalog;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -23,6 +24,7 @@ use Throwable;
  *   POST /api/scalify-office/service-orders/{orderId}/confirm  → owner sudah cek uang masuk → tagihan berjalan lunas
  *   POST /api/scalify-office/service-orders/{orderId}/settlement → QRIS pelunasan sisa setelah DP
  *   GET  /api/scalify-office/service-orders/{orderId}          → status order
+ *   POST /api/scalify-office/demo-websites                     → demo website untuk prospek (template kategori / umum)
  *
  * Dijaga middleware ScalifyOfficeToken (Bearer SCALIFY_OFFICE_TOKEN).
  */
@@ -148,6 +150,33 @@ class ScalifyOfficeServiceController extends Controller
         $message = "*Pelunasan {$order->business_name}*\nSisa pembayaran: *".ServiceCatalog::rupiah((int) $order->invoice_amount)."*\nSilakan scan QRIS berikut. Terima kasih sudah mempercayakan project ini ke Scalify Intelligence.";
 
         return response()->json(['success' => true, 'data' => $this->present($order) + ['wa_message' => $message]]);
+    }
+
+    /** Demo website untuk prospek: template kategori yang cocok dengan jenis usaha, atau template umum. */
+    public function demoWebsite(Request $request): JsonResponse
+    {
+        $v = $request->validate([
+            'business_name' => 'required|string|max:150',
+            'phone' => 'required|string|max:30',
+            'business_type' => 'nullable|string|max:120',
+            'city' => 'nullable|string|max:120',
+            'rating' => 'nullable|numeric|min:0|max:5',
+            'reviews' => 'nullable|integer|min:0',
+            'address' => 'nullable|string|max:300',
+            'maps_url' => 'nullable|url|max:900',
+        ]);
+
+        $r = DemoWebsite::createFor($v);
+        $p = $r['proposal'];
+
+        return response()->json(['success' => true, 'data' => [
+            'slug' => $p->slug,
+            'category' => $r['category'],
+            'matched' => $r['matched'],            // false = pakai template umum (jenis usaha belum punya template khusus)
+            'business_type' => $v['business_type'] ?? null,
+            'landing_url' => route('landing.dynamic', $p->slug),
+            'proposal_url' => route('proposal.dynamic', $p->slug),
+        ]], 201);
     }
 
     public function show(string $orderId): JsonResponse

@@ -72,3 +72,10 @@ curl -X POST "https://scalifyintellegence.my.id/api/scalify-office/service-order
 
 `confirm` aman dipanggil berulang (tidak menghitung pembayaran dua kali). QRIS memakai nominal pas tanpa kode unik
 karena pembayaran dicek manual oleh owner.
+
+## Demo website untuk prospek
+
+`POST /demo-websites` — body: `business_name`, `phone` (wajib), `business_type`, `city`, `rating`, `reviews`, `address`, `maps_url` (opsional).
+Jenis usaha dicocokkan ke template kategori (`cafe`, `klinik`, `lpk`, `parfum`, `rental-mobil`, `sport`, `travel`, `wedding`, `skripsi-ecommerce`);
+kalau tidak ada yang cocok dipakai template `umum` (company profile netral yang diisi data Google Maps) dan respons `matched: false`.
+Satu demo per nomor + nama usaha (dipanggil ulang = dipakai ulang). Respons: `landing_url` (contoh website), `proposal_url` (paket & harga).

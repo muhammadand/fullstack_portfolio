@@ -11,6 +11,8 @@ class ClientProposal extends Model
 
     protected $guarded = ['id'];
 
+    protected $casts = ['meta' => 'array'];
+
     public function category()
     {
         return $this->belongsTo(BusinessCategory::class, 'business_category_id');

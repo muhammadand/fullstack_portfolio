@@ -113,4 +113,5 @@ Route::prefix('scalify-office')->middleware([ScalifyOfficeToken::class, 'throttl
     Route::get('/service-orders/{orderId}', [ScalifyOfficeServiceController::class, 'show']);
     Route::post('/service-orders/{orderId}/confirm', [ScalifyOfficeServiceController::class, 'confirm']);
     Route::post('/service-orders/{orderId}/settlement', [ScalifyOfficeServiceController::class, 'settlement']);
+    Route::post('/demo-websites', [ScalifyOfficeServiceController::class, 'demoWebsite']);
 });
