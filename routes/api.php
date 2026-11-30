@@ -102,3 +102,15 @@ Route::prefix('scalify-office')->middleware('throttle:60,1')->group(function () 
     Route::post('/review-card-orders/{orderId}/confirm', [ScalifyOfficeReviewCardController::class, 'confirm']);
     Route::get('/review-card-orders/{orderId}', [ScalifyOfficeReviewCardController::class, 'show']);
 });
+
+// API Scalify Office: closing jasa website & automation (katalog, penawaran, order DP/lunas via QRIS)
+use App\Http\Controllers\Api\ScalifyOfficeServiceController;
+use App\Http\Middleware\ScalifyOfficeToken;
+Route::prefix('scalify-office')->middleware([ScalifyOfficeToken::class, 'throttle:60,1'])->group(function () {
+    Route::get('/services', [ScalifyOfficeServiceController::class, 'catalog']);
+    Route::post('/service-quotes', [ScalifyOfficeServiceController::class, 'quote']);
+    Route::post('/service-orders', [ScalifyOfficeServiceController::class, 'store']);
+    Route::get('/service-orders/{orderId}', [ScalifyOfficeServiceController::class, 'show']);
+    Route::post('/service-orders/{orderId}/confirm', [ScalifyOfficeServiceController::class, 'confirm']);
+    Route::post('/service-orders/{orderId}/settlement', [ScalifyOfficeServiceController::class, 'settlement']);
+});

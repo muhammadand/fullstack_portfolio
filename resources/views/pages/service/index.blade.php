@@ -165,4 +165,6 @@
             </div>
         </div>
     </section>
+
+    @include('company.partials.service_catalog', ['categories' => ['konten', 'automation', 'website']])
 @endsection

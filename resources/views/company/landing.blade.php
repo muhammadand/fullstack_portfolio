@@ -162,6 +162,9 @@
 {{-- 8. Paket Layanan & Harga --}}
 @include('company.partials.pricing')
 
+{{-- Konten Autopilot & Automation (harga dari ServiceCatalog, sama dengan agent WA Scalify Office) --}}
+@include('company.partials.service_catalog', ['categories' => ['konten', 'automation']])
+
 {{-- PROMO VIRAL: GOOGLE REVIEW CARD CUMA RP 20.000 --}}
 @include('company.partials.google_card_promo')
 

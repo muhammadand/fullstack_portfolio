@@ -38,22 +38,22 @@ class ClientProposal extends Model
 
     public function getSilverPriceAttribute()
     {
-        return $this->price_silver ?? 700000;
+        return $this->price_silver ?? \App\Support\ServiceCatalog::setupPrice('website_silver');
     }
 
     public function getGoldPriceAttribute()
     {
-        return $this->price_gold ?? 1600000;
+        return $this->price_gold ?? \App\Support\ServiceCatalog::setupPrice('website_gold');
     }
 
     public function getDiamondPriceAttribute()
     {
-        return $this->price_diamond ?? 2000000;
+        return $this->price_diamond ?? \App\Support\ServiceCatalog::setupPrice('website_diamond');
     }
 
     public function getPlatinumPriceAttribute()
     {
-        return $this->price_platinum ?? 3000000;
+        return $this->price_platinum ?? \App\Support\ServiceCatalog::setupPrice('website_platinum');
     }
 
     public function getSilverRenewalAttribute()

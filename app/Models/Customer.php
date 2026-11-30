@@ -15,12 +15,14 @@ class Customer extends Authenticatable
     public const SOURCE_TRAVEL = 'travel';
     public const SOURCE_TOPUP = 'topup';
     public const SOURCE_GOOGLE_CARD = 'google_card';
+    public const SOURCE_SERVICE = 'service';
 
     /** Label & warna badge (komponen x-admin.badge) per sumber customer. */
     public const SOURCE_META = [
         self::SOURCE_TOPUP       => ['Top Up Game', 'blue'],
         self::SOURCE_TRAVEL      => ['Travel & Shuttle', 'orange'],
         self::SOURCE_GOOGLE_CARD => ['Google Review Card', 'green'],
+        self::SOURCE_SERVICE     => ['Jasa Website & Automation', 'yellow'],
     ];
 
     protected $fillable = [
