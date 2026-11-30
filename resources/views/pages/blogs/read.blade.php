@@ -31,6 +31,9 @@
 
 {{-- Schema.org JSON-LD (Rahasia Google Rich Results) --}}
 <script type="application/ld+json">@json($blog->jsonLd())</script>
+@if ($blog->faqJsonLd())
+<script type="application/ld+json">@json($blog->faqJsonLd())</script>
+@endif
 @endsection
 
 @push('styles')

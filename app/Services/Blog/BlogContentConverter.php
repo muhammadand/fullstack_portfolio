@@ -65,6 +65,8 @@ Aturan:
 - Jangan sertakan judul artikel sebagai heading (judul: "{$title}"). Jangan pakai <h1>, <html>, <body>, <div>, <style>, atau atribut style/class.
 - Key JSON yang berupa metadata teknis (id, timestamp, url sumber tanpa konteks) tidak perlu ditampilkan.
 - Paragraf pendek agar nyaman dibaca di HP.
+- Subjudul yang berupa pertanyaan tetap ditulis sebagai pertanyaan dan diakhiri tanda tanya, lalu langsung dijawab di <p> pertama di bawahnya (jawaban ringkas dulu, detail setelahnya).
+- Jika DATA berisi FAQ / tanya-jawab, buat bagian <h2>Pertanyaan yang Sering Diajukan</h2>, lalu setiap pertanyaan sebagai <h3> berakhiran "?" dan jawabannya sebagai <p> tepat di bawahnya.
 - Balas HANYA dengan HTML, tanpa penjelasan dan tanpa blok ```.
 
 DATA:
@@ -106,6 +108,15 @@ PROMPT;
             return $this->renderBlock($node, $depth);
         }
 
+        // FAQ: [{"question": "...", "answer": "..."}] -> <h3>pertanyaan?</h3><p>jawaban</p>
+        if (array_is_list($node) && $node !== [] && collect($node)->every(fn ($v) => is_array($v) && $this->faqPair($v) !== null)) {
+            return collect($node)->map(function ($v) {
+                [$q, $a] = $this->faqPair($v);
+
+                return '<h3>' . e(rtrim($q, " ?？") . '?') . '</h3>' . $this->paragraphs($a);
+            })->implode('');
+        }
+
         // Daftar: item string -> <ul>, item objek -> dirender berurutan.
         if (array_is_list($node)) {
             if ($node !== [] && collect($node)->every(fn ($v) => is_scalar($v))) {
@@ -122,11 +133,15 @@ PROMPT;
             if (in_array(strtolower($key), ['id', 'uuid', 'created_at', 'updated_at', 'timestamp'], true)) {
                 continue;
             }
+            if (in_array(strtolower($key), ['faq', 'faqs', 'pertanyaan', 'tanya_jawab', 'qna'], true) && is_array($value)) {
+                $html .= '<h2>Pertanyaan yang Sering Diajukan</h2>' . $this->renderNode($value, $depth + 1);
+                continue;
+            }
             if (in_array(strtolower($key), ['heading', 'title', 'judul', 'subtitle'], true) && is_scalar($value)) {
                 $html .= '<h2>' . e((string) $value) . '</h2>';
                 continue;
             }
-            if (in_array(strtolower($key), ['text', 'content', 'body', 'paragraph', 'isi', 'konten'], true)) {
+            if (in_array(strtolower($key), ['text', 'content', 'body', 'paragraph', 'paragraphs', 'isi', 'konten', 'sections', 'section', 'blocks', 'bagian', 'artikel', 'article'], true)) {
                 $html .= $this->renderNode($value, $depth + 1);
                 continue;
             }
@@ -168,6 +183,17 @@ PROMPT;
             ->implode('');
 
         return $lis === '' ? '' : "<{$tag}>{$lis}</{$tag}>";
+    }
+
+    /** {"question"/"q"/"pertanyaan": ..., "answer"/"a"/"jawaban": ...} -> [pertanyaan, jawaban] */
+    private function faqPair(array $item): ?array
+    {
+        $q = $item['question'] ?? $item['q'] ?? $item['pertanyaan'] ?? null;
+        $a = $item['answer'] ?? $item['a'] ?? $item['jawaban'] ?? null;
+
+        return is_scalar($q) && is_scalar($a) && trim((string) $q) !== '' && trim((string) $a) !== ''
+            ? [trim((string) $q), trim((string) $a)]
+            : null;
     }
 
     /** Teks biasa: pisah per baris kosong -> <p>, baris "- x" -> list. */

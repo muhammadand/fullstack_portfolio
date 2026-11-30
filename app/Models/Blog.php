@@ -11,6 +11,9 @@ class Blog extends Model
 {
     use HasFactory, RegeneratesSitemap;
 
+    /** Hasil faqJsonLd() per request (bukan kolom database). */
+    private ?array $faqJsonLdCache = null;
+
     protected $table = 'blogs';
     protected $primaryKey = 'id';
     public $timestamps = true;
@@ -183,6 +186,14 @@ class Blog extends Model
         }
 
         return $slug;
+    }
+
+    /** FAQPage dari subjudul berbentuk pertanyaan di isi artikel (null bila < 2 tanya-jawab). */
+    public function faqJsonLd(): ?array
+    {
+        $this->faqJsonLdCache ??= ['value' => \App\Support\BlogFaq::jsonLd($this->content)];
+
+        return $this->faqJsonLdCache['value'];
     }
 
     /** Data terstruktur schema.org BlogPosting untuk rich result Google (dipakai di halaman baca). */
