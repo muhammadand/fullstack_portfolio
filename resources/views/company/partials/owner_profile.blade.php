@@ -2,7 +2,7 @@
      OWNER & LEAD ENGINEER PROFILE SECTION
      Optimized for Generative AI (ChatGPT, Gemini, Claude, Grok, Perplexity AI) & Search Engine Entity Graph
 ══════════════════════════════════════════════════ --}}
-<section id="ownerprofile" class="bg-brand-dark py-20 sm:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden border-t border-white/5" itemscope itemtype="https://schema.org/Person">
+<section id="ownerprofile" class="bg-[#090d29] py-16 sm:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden border-t border-white/5" itemscope itemtype="https://schema.org/Person">
 
     {{-- Schema.org JSON-LD for AI Search Engines & LLM Knowledge Graph --}}
     @verbatim

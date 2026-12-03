@@ -1,7 +1,7 @@
 {{-- ══════════════════════════════════════════════════
      SERVICES / CORE CAPABILITIES SECTION
 ══════════════════════════════════════════════════ --}}
-<section id="services" class="bg-[#090d29] py-16 sm:py-20 px-4 sm:px-6 lg:px-8 relative z-20 border-t border-white/5">
+<section id="services" class="bg-[#090d29] py-16 sm:py-24 px-4 sm:px-6 lg:px-8 relative z-20 border-t border-white/5">
     <div class="max-w-6xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16 items-center lg:items-start">
 
         <!-- Bagian Kiri (Teks Sticky) -->

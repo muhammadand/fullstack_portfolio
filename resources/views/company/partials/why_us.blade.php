@@ -1,7 +1,7 @@
 {{-- ══════════════════════════════════════════════════
      SECTION TENTANG KAMI & KENAPA PILIH SCALIFY
 ══════════════════════════════════════════════════ --}}
-<section class="py-14 sm:py-18 px-4 sm:px-6 lg:px-8 bg-[#090d29] relative z-20 border-b border-white/5">
+<section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#090d29] relative z-20">
     <div class="max-w-6xl mx-auto">
 
         {{-- Section Title --}}

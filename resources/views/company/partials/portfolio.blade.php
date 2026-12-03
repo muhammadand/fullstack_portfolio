@@ -1,7 +1,7 @@
 {{-- ══════════════════════════════════════════════════
      PORTOFOLIO VIDEO CAROUSEL SECTION
 ══════════════════════════════════════════════════ --}}
-<section id="portofolio" class="bg-brand-dark py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5 overflow-hidden relative z-20" x-data="{}">
+<section id="portofolio" class="bg-brand-dark py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5 overflow-hidden relative z-20" x-data="{}">
     <div class="max-w-6xl mx-auto">
         <!-- Header -->
         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">

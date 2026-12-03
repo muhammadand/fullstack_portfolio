@@ -1,7 +1,7 @@
 {{-- ══════════════════════════════════════════════════
      LIVE PRODUCTS SHOWCASE SECTION
 ══════════════════════════════════════════════════ --}}
-<section id="produk-live" class="bg-brand-dark py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden border-t border-white/5">
+<section id="produk-live" class="bg-[#090d29] py-16 sm:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden border-t border-white/5">
 
     {{-- Background decorations --}}
     <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-brand-accent/5 rounded-full blur-[120px] pointer-events-none"></div>
@@ -34,7 +34,7 @@
         <div class="space-y-16 sm:space-y-20">
 
             {{-- ── PRODUCT 1: KLAUNDRY ── --}}
-            <div class="product-card group grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center opacity-0 translate-y-8 transition-all duration-700">
+            <div class="product-card group grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
                 {{-- Screenshot Left --}}
                 <div class="relative order-2 lg:order-1">
@@ -110,7 +110,7 @@
             <div class="border-t border-white/5 w-full"></div>
 
             {{-- ── PRODUCT 2: BUDGETIN ── --}}
-            <div class="product-card group grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center opacity-0 translate-y-8 transition-all duration-700">
+            <div class="product-card group grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
                 {{-- Content Left --}}
                 <div class="flex flex-col gap-5 text-left">
@@ -184,7 +184,7 @@
             <div class="border-t border-white/5 w-full"></div>
 
             {{-- ── PRODUCT 3: OMNISCALE AI ── --}}
-            <div class="product-card group grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center opacity-0 translate-y-8 transition-all duration-700">
+            <div class="product-card group grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
                 {{-- Screenshot Left --}}
                 <div class="relative order-2 lg:order-1">
@@ -258,7 +258,7 @@
             <div class="border-t border-white/5 w-full"></div>
 
             {{-- ── PRODUCT 4: RIVIAN COLLECTION ── --}}
-            <div class="product-card group grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center opacity-0 translate-y-8 transition-all duration-700">
+            <div class="product-card group grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
                 {{-- Content Left --}}
                 <div class="flex flex-col gap-5 text-left">
@@ -346,27 +346,4 @@
             </div>
         </div>
     </div>
-
-    {{-- Scroll-reveal script --}}
-    <script>
-        (function() {
-            var cards = document.querySelectorAll('.product-card');
-            if (!cards.length) return;
-            var observer = new IntersectionObserver(function(entries) {
-                entries.forEach(function(entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, {
-                threshold: 0.12
-            });
-            cards.forEach(function(card, i) {
-                card.style.transitionDelay = (i * 120) + 'ms';
-                observer.observe(card);
-            });
-        })();
-    </script>
 </section>

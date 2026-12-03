@@ -1,7 +1,7 @@
 {{-- ══════════════════════════════════════════════════
      FAQ SECTION (Targeting Google SEO & AI Search Engines: ChatGPT, Gemini, Perplexity)
 ══════════════════════════════════════════════════ --}}
-<section id="faq" class="bg-[#090d29] py-20 px-4 sm:px-6 lg:px-8 border-t border-white/5 relative z-20" x-data="{ activeFaq: null }">
+<section id="faq" class="bg-brand-dark py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5 relative z-20" x-data="{ activeFaq: null }">
     <div class="max-w-4xl mx-auto">
 
         {{-- Section Header --}}

@@ -3,12 +3,12 @@
 ══════════════════════════════════════════════════ --}}
 <section class="relative pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/5">
     <div class="absolute inset-0 bg-hero-gradient pointer-events-none"></div>
-    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-blue/15 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-blue/15 rounded-full blur-[140px] pointer-events-none motion-drift"></div>
 
     {{-- Subtle Lattice / Japanese Geometric Pattern Background --}}
     <div class="absolute inset-0 opacity-[0.035] pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 28px 28px;"></div>
 
-    <div class="relative z-10 max-w-6xl mx-auto">
+    <div class="motion-hero relative z-10 max-w-6xl mx-auto">
 
         {{-- Tagline / Eyebrow Pill --}}
         <div class="mb-4">
@@ -53,7 +53,7 @@
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pt-8 border-t border-white/10">
             <div>
                 <div class="font-sans font-black text-3xl sm:text-4xl lg:text-[40px] text-white tracking-tight mb-1 flex items-baseline gap-0.5">
-                    <span>500</span><span class="text-cyan-400 font-extrabold">+</span>
+                    <span data-count="500">500</span><span class="text-cyan-400 font-extrabold">+</span>
                 </div>
                 <div class="text-white/50 text-xs sm:text-[13px] font-normal">
                     Klien & proyek sukses
@@ -62,7 +62,7 @@
 
             <div>
                 <div class="font-sans font-black text-3xl sm:text-4xl lg:text-[40px] text-white tracking-tight mb-1 flex items-baseline gap-1">
-                    <span>4.9</span><span class="text-white/40 text-xl font-bold">/5.0</span>
+                    <span data-count="4.9" data-decimals="1">4.9</span><span class="text-white/40 text-xl font-bold">/5.0</span>
                     <span class="text-amber-400 text-lg">★</span>
                 </div>
                 <div class="text-white/50 text-xs sm:text-[13px] font-normal">

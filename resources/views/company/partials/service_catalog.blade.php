@@ -18,7 +18,7 @@
     ];
     $rp = fn ($n) => \App\Support\ServiceCatalog::rupiah((int) $n);
 @endphp
-<section id="paket-autopilot" class="bg-brand-dark py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5 relative z-20 overflow-hidden">
+<section id="paket-autopilot" class="bg-[#090d29] py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5 relative z-20 overflow-hidden">
     <div class="absolute top-1/4 right-0 w-[500px] h-[350px] bg-indigo-600/10 blur-[140px] rounded-full pointer-events-none"></div>
     <div class="max-w-7xl mx-auto relative z-10">
         <div class="text-center mb-14">
@@ -42,7 +42,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
                     @foreach ($catalog[$key] as $p)
-                        <div class="relative {{ $p['popular'] ? 'bg-gradient-to-b from-blue-600/30 via-indigo-600/20 to-[#0A0E2A]/70 border-2 border-brand-accent/80' : 'bg-white/[0.04] border border-white/10 hover:border-white/20' }} rounded-3xl p-6 flex flex-col text-white backdrop-blur-xl transition">
+                        <div class="relative {{ $p['popular'] ? 'bg-gradient-to-b from-blue-600/30 via-indigo-600/20 to-[#0A0E2A]/70 border-2 border-brand-accent/80' : 'bg-white/[0.04] border border-white/10 hover:border-white/20' }} rounded-3xl p-6 flex flex-col text-white backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-glow-sm">
                             @if ($p['popular'])
                                 <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full">Paling dipilih</div>
                             @endif

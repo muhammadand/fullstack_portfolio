@@ -143,6 +143,7 @@
 @endsection
 
 @section('content')
+<div data-motion>
 
 {{-- 1. Hero Section & 4 Key Stats --}}
 @include('company.partials.hero')
@@ -181,5 +182,6 @@
 
 {{-- 11. Call to Action (CTA) --}}
 @include('company.partials.cta')
+</div>
 
 @endsection
