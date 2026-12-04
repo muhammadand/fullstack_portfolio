@@ -9,23 +9,20 @@
     <div class="absolute -top-12 -left-20 w-80 h-80 bg-indigo-600/10 blur-[100px] rounded-full pointer-events-none"></div>
     <div class="absolute -bottom-12 -right-20 w-80 h-80 bg-cyan-500/10 blur-[100px] rounded-full pointer-events-none"></div>
 
-    <div class="max-w-6xl mx-auto relative z-10">
+    <div class="max-w-7xl mx-auto relative z-10">
 
         {{-- Section Header --}}
         <div class="text-center mb-12 sm:mb-16">
-            <div class="mb-3">
-                <span class="text-brand-accent font-extrabold text-[11px] sm:text-xs tracking-[0.25em] uppercase bg-brand-accent/10 border border-brand-accent/25 px-4 py-1.5 rounded-full backdrop-blur-md inline-flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-                    <span>PROMO KHUSUS BISNIS &bull; CUMA RP 20.000</span>
-                </span>
+            <div class="mb-4">
+                <span class="eyebrow">PROMO KHUSUS BISNIS &bull; CUMA RP 20.000</span>
             </div>
-            <h2 class="font-sans font-black text-3xl sm:text-4xl md:text-5xl text-white mb-4 leading-tight tracking-tight">
+            <h2 class="section-title mb-4">
                 Google Review Card Siap Cetak<br>
                 <span class="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">
                     Tingkatkan Bintang 5 Bisnismu Seketika
                 </span>
             </h2>
-            <p class="text-white/60 text-center max-w-2xl mx-auto text-xs sm:text-sm font-normal leading-relaxed">
+            <p class="section-lead max-w-2xl mx-auto">
                 Solusi praktis pemilik Cafe, Resto, Klinik, Laundry, Barbershop &amp; Toko. Pelanggan tinggal scan QR di meja kasir, formulir ulasan bintang 5 Google langsung terbuka otomatis!
             </p>
 
@@ -41,15 +38,15 @@
                     <span x-text="copiedCaption ? 'Teks Iklan Tersalin!' : 'Salin Teks Iklan (Threads/FB)'"></span>
                 </button>
 
-                <a :href="'https://api.whatsapp.com/send?text=' + encodeURIComponent('Mau rating Google Maps bisnismu naik bintang 5 seketika? Bikin Google Review Card siap cetak cuma Rp 20.000 di sini: ' + shareUrl + '?src=whatsapp')" target="_blank" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-white/15 hover:border-emerald-500/30 text-white/80 hover:text-emerald-400 flex items-center justify-center transition-all hover:scale-105" title="Bagikan ke WhatsApp">
+                <a :href="'https://api.whatsapp.com/send?text=' + encodeURIComponent('Mau rating Google Maps bisnismu naik bintang 5 seketika? Bikin Google Review Card siap cetak cuma Rp 20.000 di sini: ' + shareUrl + '?src=whatsapp')" target="_blank" rel="noopener" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-white/15 hover:border-emerald-500/30 text-white/80 hover:text-emerald-400 flex items-center justify-center transition-all hover:scale-105" title="Bagikan ke WhatsApp">
                     <i class="fa-brands fa-whatsapp text-sm"></i>
                 </a>
 
-                <a :href="'https://www.threads.net/intent/post?text=' + encodeURIComponent('Solusi rahasia cafe & toko auto bintang 5 di Google Maps ⭐⭐⭐⭐⭐ Google Review Card siap cetak cuma 20rb: ' + shareUrl + '?src=threads')" target="_blank" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-purple-500/20 border border-white/15 hover:border-purple-500/30 text-white/80 hover:text-purple-300 flex items-center justify-center transition-all hover:scale-105" title="Bagikan ke Threads">
+                <a :href="'https://www.threads.net/intent/post?text=' + encodeURIComponent('Solusi rahasia cafe & toko auto bintang 5 di Google Maps ⭐⭐⭐⭐⭐ Google Review Card siap cetak cuma 20rb: ' + shareUrl + '?src=threads')" target="_blank" rel="noopener" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-purple-500/20 border border-white/15 hover:border-purple-500/30 text-white/80 hover:text-purple-300 flex items-center justify-center transition-all hover:scale-105" title="Bagikan ke Threads">
                     <i class="fa-brands fa-threads text-sm"></i>
                 </a>
 
-                <a :href="'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl + '?src=facebook')" target="_blank" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-blue-600/20 border border-white/15 hover:border-blue-500/30 text-white/80 hover:text-blue-400 flex items-center justify-center transition-all hover:scale-105" title="Bagikan ke Facebook">
+                <a :href="'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl + '?src=facebook')" target="_blank" rel="noopener" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-blue-600/20 border border-white/15 hover:border-blue-500/30 text-white/80 hover:text-blue-400 flex items-center justify-center transition-all hover:scale-105" title="Bagikan ke Facebook">
                     <i class="fa-brands fa-facebook text-sm"></i>
                 </a>
             </div>
@@ -431,7 +428,7 @@
 
                         {{-- Download QRIS button --}}
                         <div class="mt-2 text-center">
-                            <a :href="effectiveQrisImageUrl" target="_blank" download="qris-google-card-20k.png" class="inline-flex items-center gap-1.5 text-xs text-blue-600 hover:text-blue-800 font-semibold underline">
+                            <a :href="effectiveQrisImageUrl" target="_blank" rel="noopener" download="qris-google-card-20k.png" class="inline-flex items-center gap-1.5 text-xs text-blue-600 hover:text-blue-800 font-semibold underline">
                                 <i class="fa-solid fa-arrow-down-to-bracket text-[10px]"></i> Unduh QRIS / Tampilkan Besar
                             </a>
                         </div>
@@ -458,7 +455,7 @@
                         </div>
 
                         {{-- Tombol Konfirmasi WhatsApp --}}
-                        <a :href="generateWhatsAppUrl()" target="_blank" class="w-full py-4 rounded-xl font-bold text-xs sm:text-sm text-white flex items-center justify-center gap-2.5 transition-all hover:scale-[1.01] active:scale-[0.98] shadow-lg shadow-emerald-500/25 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 cursor-pointer">
+                        <a :href="generateWhatsAppUrl()" target="_blank" rel="noopener" class="w-full py-4 rounded-xl font-bold text-xs sm:text-sm text-white flex items-center justify-center gap-2.5 transition-all hover:scale-[1.01] active:scale-[0.98] shadow-lg shadow-emerald-500/25 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 cursor-pointer">
                             <i class="fa-brands fa-whatsapp text-xl"></i>
                             <span>Saya Sudah Bayar &amp; Minta File QR Code</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-75"></i>
@@ -678,7 +675,7 @@
                             <span class="text-slate-400 text-[11px]">Tema: <strong class="text-cyan-300" x-text="currentTheme.name"></strong></span>
                         </div>
                         <template x-if="reviewCard">
-                            <a :href="reviewCard.scan_url || reviewCard.google_review_url" target="_blank" class="text-cyan-400 hover:text-cyan-300 text-[11px] font-medium underline flex items-center gap-1">
+                            <a :href="reviewCard.scan_url || reviewCard.google_review_url" target="_blank" rel="noopener" class="text-cyan-400 hover:text-cyan-300 text-[11px] font-medium underline flex items-center gap-1">
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
                                 <span>Tes Link Ulasan Google</span>
                             </a>
@@ -790,7 +787,7 @@
                             <i class="fa-brands fa-whatsapp text-emerald-400 text-base shrink-0"></i>
                             <span class="text-slate-300 text-[11px]">Butuh bantuan cetak atau file dikirim via WA?</span>
                         </div>
-                        <a :href="generateWhatsAppUrl()" target="_blank" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold flex items-center gap-1.5 transition shrink-0">
+                        <a :href="generateWhatsAppUrl()" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold flex items-center gap-1.5 transition shrink-0">
                             <span>Chat Admin</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
                         </a>

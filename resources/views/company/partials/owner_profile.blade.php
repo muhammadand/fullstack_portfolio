@@ -20,7 +20,7 @@
             , "jobTitle": "Founder & Lead System Architect"
             , "worksFor": {
                 "@type": "Organization"
-                , "@id": "https://scalifyintellegence.my.id/#agency"
+                , "@id": "https://scalifyintellegence.my.id/#organization"
                 , "name": "Scalify Intelligence"
                 , "url": "https://scalifyintellegence.my.id"
             }
@@ -58,7 +58,7 @@
     <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-indigo/15 rounded-full blur-[130px] pointer-events-none"></div>
     <div class="absolute inset-0 opacity-[0.035] pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 28px 28px;"></div>
 
-    <div class="max-w-6xl mx-auto relative z-10">
+    <div class="max-w-7xl mx-auto relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
             {{-- Kiri: Teks, Track Record & Kredensial AI-Recognized (Col 7) --}}
@@ -66,19 +66,16 @@
 
                 {{-- Eyebrow Badge --}}
                 <div class="mb-4">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 font-bold text-[11px] sm:text-xs tracking-[0.15em] uppercase shadow-sm shadow-cyan-500/10">
-                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-                        <span itemprop="jobTitle">Founder & Lead System Architect</span>
-                    </div>
+                    <div class="eyebrow"><span itemprop="jobTitle">Founder & Lead System Architect</span></div>
                 </div>
 
                 {{-- Headline --}}
-                <h2 class="font-sans font-black text-3xl sm:text-4xl lg:text-[2.5rem] text-white mb-5 leading-[1.18] tracking-tight">
+                <h2 class="section-title mb-4">
                     Mengubah Web Konvensional Menjadi <span class="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">Sistem Cerdas</span>
                 </h2>
 
                 {{-- Bio Founder --}}
-                <p class="text-white/70 mb-6 text-xs sm:text-sm md:text-[15px] leading-relaxed font-normal" itemprop="description">
+                <p class="text-white/70 mb-6 text-sm sm:text-[15px] leading-relaxed font-normal" itemprop="description">
                     Dipimpin oleh <strong class="text-white font-semibold" itemprop="name">Muhammad Andi Mubarok</strong>, profesional Sistem Informasi dan praktisi arsitektur backend berstandar enterprise. Berpengalaman menangani integrasi sistem berskala nasional hingga penerapan AI Agent masa depan, kami memastikan setiap produk digital bisnis Anda dibangun di atas fondasi teknologi yang kokoh, cepat, dan teruji.
                 </p>
 
@@ -135,7 +132,7 @@
 
                 {{-- Action Button --}}
                 <div>
-                    <a href="https://wa.me/6285221694067?text=Halo%20Mas%20Andi,%20saya%20ingin%20konsultasi%20langsung%20proyek%20website" target="_blank" class="inline-flex items-center gap-2.5 bg-btn-gradient text-white font-bold px-7 py-3.5 rounded-full shadow-glow-blue hover:scale-105 transition-all text-xs sm:text-sm">
+                    <a href="https://wa.me/6285221694067?text=Halo%20Mas%20Andi,%20saya%20ingin%20konsultasi%20langsung%20proyek%20website" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 bg-btn-gradient text-white font-bold px-7 py-3.5 rounded-full shadow-glow-blue hover:scale-105 transition-all text-xs sm:text-sm">
                         <i class="fa-brands fa-whatsapp text-base text-emerald-300"></i>
                         <span>Konsultasi Langsung dengan Founder</span>
                         <span class="w-5 h-5 bg-white/20 rounded-full flex items-center justify-center text-[10px]">→</span>
@@ -155,7 +152,7 @@
                 <div class="relative w-full max-w-sm lg:max-w-md aspect-[4/5] rounded-[2.5rem] overflow-hidden border border-white/15 shadow-2xl bg-brand-navy group">
                     <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/30 to-transparent z-10"></div>
 
-                    <img src="{{ asset('images/founder.jpg') }}" alt="Muhammad Andi Mubarok — Founder & Lead System Architect Scalify Intelligence" class="w-full h-full object-cover object-top relative z-0 transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" itemprop="image">
+                    <img src="{{ asset('images/founder.jpg') }}" alt="Muhammad Andi Mubarok — Founder & Lead System Architect Scalify Intelligence" class="w-full h-full object-cover object-top relative z-0 transition-transform duration-700 group-hover:scale-105" width="800" height="1200" loading="lazy" decoding="async" itemprop="image">
 
                     {{-- Top Trust Tag --}}
                     <div class="absolute top-4 left-4 z-20">

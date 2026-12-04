@@ -2,7 +2,7 @@
      TECH STACK & INFRASTRUKTUR MARQUEE
 ══════════════════════════════════════════════════ --}}
 <section class="py-10 bg-[#080c26] border-y border-white/5 overflow-hidden relative z-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
         <div class="flex items-center justify-center gap-2">
             <span class="w-1.5 h-1.5 rounded-full bg-brand-accent animate-ping"></span>
             <h3 class="text-center text-[11px] sm:text-xs font-extrabold text-white/50 uppercase tracking-[0.2em]">

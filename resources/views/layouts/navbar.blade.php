@@ -333,7 +333,7 @@
 
                 {{-- WhatsApp Consultation Button (disembunyikan di halaman top up) --}}
                 @unless($isTopupArea)
-                <a href="https://wa.me/6285221694067?text=Halo%20Scalify,%20saya%20ingin%20konsultasi%20pembuatan%20website" target="_blank" class="hidden sm:inline-flex items-center gap-2 whitespace-nowrap bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg shadow-blue-500/20 hover:shadow-blue-500/35 border border-white/10 active:scale-95 transition-all">
+                <a href="https://wa.me/6285221694067?text=Halo%20Scalify,%20saya%20ingin%20konsultasi%20pembuatan%20website" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 whitespace-nowrap bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg shadow-blue-500/20 hover:shadow-blue-500/35 border border-white/10 active:scale-95 transition-all">
                     <i class="fa-brands fa-whatsapp text-sm text-emerald-300"></i>
                     <span>Konsultasi Web</span>
                 </a>
@@ -458,7 +458,7 @@
             @unless($isTopupArea)
             {{-- WhatsApp Consultation Mobile Button --}}
             <div class="mt-2 pt-2">
-                <a href="https://wa.me/6285221694067?text=Halo%20Scalify,%20saya%20ingin%20konsultasi%20pembuatan%20website" target="_blank" class="flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-semibold px-5 py-3 rounded-xl shadow-lg shadow-blue-500/20 active:scale-95 transition-all">
+                <a href="https://wa.me/6285221694067?text=Halo%20Scalify,%20saya%20ingin%20konsultasi%20pembuatan%20website" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-semibold px-5 py-3 rounded-xl shadow-lg shadow-blue-500/20 active:scale-95 transition-all">
                     <i class="fa-brands fa-whatsapp text-base text-emerald-300"></i>
                     <span>Konsultasi via WhatsApp</span>
                 </a>

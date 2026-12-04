@@ -2,20 +2,17 @@
      PORTOFOLIO VIDEO CAROUSEL SECTION
 ══════════════════════════════════════════════════ --}}
 <section id="portofolio" class="bg-brand-dark py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5 overflow-hidden relative z-20" x-data="{}">
-    <div class="max-w-6xl mx-auto">
+    <div class="max-w-7xl mx-auto">
         <!-- Header -->
         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
             <div class="max-w-xl text-left">
-                <div class="text-cyan-400 font-extrabold text-[11px] sm:text-xs tracking-[0.2em] uppercase mb-1.5 flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                    REKAM JEJAK & DEMO
-                </div>
-                <h2 class="font-sans font-black text-3xl sm:text-4xl lg:text-[2.4rem] text-white leading-[1.18] tracking-tight">
+                <div class="mb-4"><span class="eyebrow">REKAM JEJAK & DEMO</span></div>
+                <h2 class="section-title mb-4">
                     Katalog Portofolio &<br>
                     <span class="text-brand-accent">Implementasi Nyata</span>
                 </h2>
             </div>
-            <div class="max-w-xs text-white/60 text-xs sm:text-sm leading-relaxed pb-1 md:text-right">
+            <div class="section-lead max-w-sm pb-1 md:text-right">
                 Kumpulan video implementasi teknologi, aplikasi web, dan automasi bisnis yang telah kami selesaikan.
             </div>
         </div>

@@ -8,7 +8,7 @@
     <div class="absolute bottom-0 left-[-10%] w-[400px] h-[400px] bg-brand-indigo/10 rounded-full blur-[100px] pointer-events-none"></div>
     <div class="absolute top-1/2 right-[-5%] w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none"></div>
 
-    <div class="relative z-10 max-w-6xl mx-auto">
+    <div class="relative z-10 max-w-7xl mx-auto">
 
         {{-- Section Header --}}
         <div class="text-center mb-16">
@@ -19,13 +19,13 @@
                 </span>
                 <span class="text-emerald-400 text-xs font-bold tracking-widest uppercase">Produk Live & Berjalan</span>
             </div>
-            <h2 class="font-sans font-black text-3xl sm:text-5xl text-white leading-tight mb-5 tracking-tight">
+            <h2 class="section-title mb-4">
                 4 Produk Nyata yang<br>
                 <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent via-blue-400 to-brand-indigo relative">
                     Sudah Kami Bangun & Jalankan
                 </span>
             </h2>
-            <p class="text-white/55 max-w-2xl mx-auto text-xs sm:text-sm md:text-base leading-relaxed mt-4 font-normal">
+            <p class="section-lead max-w-2xl mx-auto">
                 Bukan sekadar portofolio — ini adalah sistem nyata yang sudah live, digunakan pengguna aktif, dan berjalan penuh di atas infrastruktur produksi kami. Bukti nyata kemampuan kami membangun produk digital dari nol hingga skala penuh.
             </p>
         </div>
@@ -99,7 +99,7 @@
                         <a href="https://klaundry.scalifyintellegence.my.id/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full transition-all hover:-translate-y-0.5 shadow-lg shadow-sky-500/25">
                             Lihat Demo Live <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
-                        <a href="https://wa.me/6285221694067?text=Halo%20Scalify,%20saya%20tertarik%20dengan%20sistem%20seperti%20Klaundry" target="_blank" class="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full transition-all">
+                        <a href="https://wa.me/6285221694067?text=Halo%20Scalify,%20saya%20tertarik%20dengan%20sistem%20seperti%20Klaundry" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full transition-all">
                             Buat Serupa <i class="fa-solid fa-chevron-right text-[9px]"></i>
                         </a>
                     </div>
@@ -154,7 +154,7 @@
                         <a href="https://budgetin.scalifyintellegence.my.id/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full transition-all hover:-translate-y-0.5 shadow-lg shadow-emerald-600/25">
                             Lihat Demo Live <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
-                        <a href="https://wa.me/6285221694067?text=Halo%20Scalify,%20saya%20tertarik%20dengan%20sistem%20seperti%20Budgetin" target="_blank" class="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full transition-all">
+                        <a href="https://wa.me/6285221694067?text=Halo%20Scalify,%20saya%20tertarik%20dengan%20sistem%20seperti%20Budgetin" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full transition-all">
                             Buat Serupa <i class="fa-solid fa-chevron-right text-[9px]"></i>
                         </a>
                     </div>
@@ -247,7 +247,7 @@
                         <a href="https://omniscale-ai.scalifyintellegence.my.id/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-violet-600 hover:bg-violet-500 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full transition-all hover:-translate-y-0.5 shadow-lg shadow-violet-600/30">
                             Lihat Demo Live <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
-                        <a href="https://wa.me/6285221694067?text=Halo%20Scalify,%20saya%20tertarik%20dengan%20integrasi%20WhatsApp%20AI%20seperti%20OmniScale" target="_blank" class="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full transition-all">
+                        <a href="https://wa.me/6285221694067?text=Halo%20Scalify,%20saya%20tertarik%20dengan%20integrasi%20WhatsApp%20AI%20seperti%20OmniScale" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full transition-all">
                             Mau AI Ini <i class="fa-solid fa-chevron-right text-[9px]"></i>
                         </a>
                     </div>
@@ -302,7 +302,7 @@
                         <a href="https://rivian-collection.scalifyintellegence.my.id/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full transition-all hover:-translate-y-0.5 shadow-lg shadow-amber-600/30">
                             Lihat Demo Live <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
-                        <a href="https://wa.me/6285221694067?text=Halo%20Scalify,%20saya%20tertarik%20dengan%20sistem%20seperti%20Rivian%20Collection" target="_blank" class="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full transition-all">
+                        <a href="https://wa.me/6285221694067?text=Halo%20Scalify,%20saya%20tertarik%20dengan%20sistem%20seperti%20Rivian%20Collection" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white/70 hover:text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full transition-all">
                             Buat Serupa <i class="fa-solid fa-chevron-right text-[9px]"></i>
                         </a>
                     </div>

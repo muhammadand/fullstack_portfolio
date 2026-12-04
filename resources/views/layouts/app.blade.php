@@ -5,6 +5,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#0A0E2A" />
+
+    {{-- ===== Performance: buka koneksi ke CDN sedini mungkin ===== --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
     {!! $meta_tags ?? '' !!}
     @hasSection('meta_tags')
@@ -138,22 +145,16 @@
     </script>
     @endverbatim
 
-    {{-- ===== Performance: DNS Prefetch & Preconnect ===== --}}
-    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
-    <link rel="dns-prefetch" href="//www.youtube.com" />
-
-    {{-- Alpine Plugins --}}
-    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    {{-- Alpine Plugins (versi dipin: tanpa redirect "3.x.x" yang memperlambat) --}}
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.13.3/dist/cdn.min.js"></script>
     {{-- Alpine Core --}}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.3/cdn.min.js" defer></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link rel="icon" type="image/x-icon" href="{{ asset('scalify.png') }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
+    <link rel="icon" type="image/png" href="{{ asset('scalify.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('scalify.png') }}">
+    {{-- Satu keluarga font (Plus Jakarta Sans 400–800), dimuat tanpa memblokir render --}}
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
 
     @stack('meta')
@@ -170,8 +171,8 @@
     </main>
     <div class="@hasSection('hide_footer_mobile') hidden md:block @endif">
         @php $footerProposals = \App\Models\ClientProposal::take(3)->get(['slug', 'brand_name']); @endphp
-        <footer class="bg-brand-navy border-t border-white/5 pt-10 pb-6 px-5 sm:px-6 text-white/60 text-xs">
-            <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-[1.3fr_1fr_1fr_1.3fr] gap-x-6 gap-y-8 md:gap-x-10 mb-8">
+        <footer class="bg-brand-navy border-t border-white/5 pt-12 pb-6 px-4 sm:px-6 lg:px-8 text-white/60 text-xs">
+            <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-[1.3fr_1fr_1fr_1.3fr] gap-x-6 gap-y-8 md:gap-x-10 mb-8">
 
                 {{-- Brand --}}
                 <div class="col-span-2 md:col-span-1 flex flex-col gap-3">
@@ -235,7 +236,7 @@
                 </div>
             </div>
 
-            <div class="border-t border-white/5 pt-5 text-center text-white/40 text-[11px]">
+            <div class="max-w-7xl mx-auto border-t border-white/5 pt-5 text-center text-white/40 text-[11px]">
                 <p>&copy; 2026 Scalify Intelligence · All rights reserved</p>
             </div>
         </footer>

@@ -8,9 +8,7 @@
 
     <div class="max-w-5xl mx-auto relative z-10">
         <div class="mb-3">
-            <span class="text-brand-accent font-extrabold text-[11px] sm:text-xs tracking-[0.25em] uppercase bg-brand-accent/10 border border-brand-accent/25 px-4 py-1.5 rounded-full backdrop-blur-md inline-block">
-                KEUNGGULAN &amp; MANFAAT
-            </span>
+            <span class="eyebrow">KEUNGGULAN &amp; MANFAAT</span>
         </div>
         <h3 class="font-sans font-black text-2xl sm:text-3xl md:text-4xl text-white mb-4 leading-tight tracking-tight">
             Kenapa Bisnis Anda Wajib Punya Google Review Card Ini?

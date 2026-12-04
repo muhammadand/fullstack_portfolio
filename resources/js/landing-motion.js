@@ -125,6 +125,24 @@ function initProgress() {
     update();
 }
 
+// Spotlight .card-ui mengikuti kursor: satu listener untuk seluruh halaman, maksimal satu update per frame.
+function initSpotlight(root) {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    let pending = null;
+    root.addEventListener('pointermove', (e) => {
+        const card = e.target.closest && e.target.closest('.card-ui');
+        if (!card) return;
+        if (!pending) requestAnimationFrame(() => {
+            const { card: c, x, y } = pending;
+            const r = c.getBoundingClientRect();
+            c.style.setProperty('--mx', `${x - r.left}px`);
+            c.style.setProperty('--my', `${y - r.top}px`);
+            pending = null;
+        });
+        pending = { card, x: e.clientX, y: e.clientY };
+    }, { passive: true });
+}
+
 export function initLandingMotion() {
     const root = document.querySelector('[data-motion]');
     if (!root || !('IntersectionObserver' in window)) return;
@@ -133,6 +151,7 @@ export function initLandingMotion() {
     initReveal(root);
     initCounters(root);
     initProgress();
+    initSpotlight(root);
 }
 
 if (document.readyState === 'loading') {

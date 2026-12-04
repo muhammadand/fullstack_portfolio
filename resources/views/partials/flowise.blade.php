@@ -352,8 +352,8 @@
         </form>
 
         <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #64748b; padding: 0 4px;">
-            <span>Powered by <a href="https://scalifyintellegence.my.id" target="_blank" style="color: #818cf8; text-decoration: none; font-weight: 600;">Scalify Intelligence</a></span>
-            <a href="https://wa.me/6285221694067?text=Halo%20Scalify%2C%20saya%20ingin%20konsultasi%20layanan" target="_blank" style="color: #34d399; text-decoration: none; display: flex; align-items: center; gap: 4px; font-weight: 500;">
+            <span>Powered by <a href="https://scalifyintellegence.my.id" target="_blank" rel="noopener" style="color: #818cf8; text-decoration: none; font-weight: 600;">Scalify Intelligence</a></span>
+            <a href="https://wa.me/6285221694067?text=Halo%20Scalify%2C%20saya%20ingin%20konsultasi%20layanan" target="_blank" rel="noopener" style="color: #34d399; text-decoration: none; display: flex; align-items: center; gap: 4px; font-weight: 500;">
                 <span>💬 WhatsApp</span>
             </a>
         </div>
@@ -670,7 +670,7 @@
             } catch (err) {
                 console.error('Chat error:', err);
                 typingBox.style.display = 'none';
-                appendMessage('bot', 'Maaf, terjadi kendala saat menghubungi server AI. Anda bisa langsung berkonsultasi dengan tim kami melalui WhatsApp: <br /><a href="https://wa.me/6285221694067" target="_blank" style="color: #34d399; text-decoration: underline; font-weight: bold;">Klik di sini untuk Chat WhatsApp</a>');
+                appendMessage('bot', 'Maaf, terjadi kendala saat menghubungi server AI. Anda bisa langsung berkonsultasi dengan tim kami melalui WhatsApp: <br /><a href="https://wa.me/6285221694067" target="_blank" rel="noopener" style="color: #34d399; text-decoration: underline; font-weight: bold;">Klik di sini untuk Chat WhatsApp</a>');
             }
         }
     })();

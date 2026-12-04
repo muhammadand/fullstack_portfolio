@@ -22,11 +22,9 @@
     <div class="absolute top-1/4 right-0 w-[500px] h-[350px] bg-indigo-600/10 blur-[140px] rounded-full pointer-events-none"></div>
     <div class="max-w-7xl mx-auto relative z-10">
         <div class="text-center mb-14">
-            <span class="text-brand-accent font-extrabold text-[11px] sm:text-xs tracking-[0.25em] uppercase bg-brand-accent/10 border border-brand-accent/25 px-4 py-1.5 rounded-full inline-block mb-3">
-                AUTOMASI BISNIS
-            </span>
-            <h2 class="font-sans font-black text-3xl sm:text-4xl md:text-5xl text-white mb-4 leading-tight tracking-tight">Sosial Media &amp; Chat Jalan Sendiri</h2>
-            <p class="text-white/60 max-w-2xl mx-auto text-xs sm:text-sm leading-relaxed">
+            <span class="eyebrow mb-4">AUTOMASI BISNIS</span>
+            <h2 class="section-title mb-4">Sosial Media &amp; Chat Jalan Sendiri</h2>
+            <p class="section-lead max-w-2xl mx-auto">
                 Harga transparan. Mulai dengan DP {{ $catalog['rules']['dp_percent'] }}%, sisanya saat sistem siap dipakai.
             </p>
         </div>
@@ -42,7 +40,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
                     @foreach ($catalog[$key] as $p)
-                        <div class="relative {{ $p['popular'] ? 'bg-gradient-to-b from-blue-600/30 via-indigo-600/20 to-[#0A0E2A]/70 border-2 border-brand-accent/80' : 'bg-white/[0.04] border border-white/10 hover:border-white/20' }} rounded-3xl p-6 flex flex-col text-white backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-glow-sm">
+                        <div class="card-ui relative {{ $p['popular'] ? 'bg-gradient-to-b from-blue-600/30 via-indigo-600/20 to-[#0A0E2A]/70 border-2 border-brand-accent/80' : 'bg-white/[0.04] border border-white/10 hover:border-white/20' }} rounded-3xl p-6 flex flex-col text-white backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-glow-sm">
                             @if ($p['popular'])
                                 <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full">Paling dipilih</div>
                             @endif
