@@ -116,7 +116,12 @@ class HomeController extends Controller
 
         $related = $this->relatedBlogs($blog);
 
-        return view('pages.blogs.read', compact('blog', 'related'));
+        $author = \App\Support\BlogAuthor::for($blog);
+        // Tanggal "diperbarui" hanya ditampilkan bila isi diubah > 1 hari setelah terbit.
+        $published = $blog->published_at ?? $blog->created_at;
+        $updatedAt = $blog->updated_at && $published && $blog->updated_at->gt($published->copy()->addDay()) ? $blog->updated_at : null;
+
+        return view('pages.blogs.read', compact('blog', 'related', 'author', 'updatedAt'));
     }
 
     /**

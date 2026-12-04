@@ -204,6 +204,8 @@ Route::redirect('landing/careers/{slug}', '/s/careers/{slug}', 301);
 
 //blogs user
 Route::get('s/blogs', [HomeController::class, 'blogs'])->name('landing.blogs');
+// Ringkasan situs untuk asisten AI (llmstxt.org)
+Route::get('llms.txt', fn () => response(\App\Support\LlmsTxt::render(), 200, ['Content-Type' => 'text/plain; charset=UTF-8', 'Cache-Control' => 'public, max-age=3600']))->name('llms.txt');
 Route::get('s/blogs/tag/{tag}', [HomeController::class, 'blogTag'])->name('blogs.tag');
 Route::get('s/blog/{slug}', [HomeController::class, 'readBlog'])->name('blogs.read');
 //portfolio users

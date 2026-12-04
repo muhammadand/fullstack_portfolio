@@ -105,8 +105,14 @@ class Blog extends Model
         parent::boot();
 
         // Indeks halaman tag (/s/blogs/tag/...) dihitung ulang saat artikel berubah.
-        static::saved(fn () => \App\Support\BlogTags::flush());
-        static::deleted(fn () => \App\Support\BlogTags::flush());
+        static::saved(function () {
+            \App\Support\BlogTags::flush();
+            \App\Support\LlmsTxt::flush();
+        });
+        static::deleted(function () {
+            \App\Support\BlogTags::flush();
+            \App\Support\LlmsTxt::flush();
+        });
 
         static::creating(function ($blog) {
             if (empty($blog->slug)) {
@@ -210,7 +216,7 @@ class Blog extends Model
             'headline'         => Str::limit($this->title, 110, ''),
             'description'      => $description ? Str::limit(trim(strip_tags($description)), 300) : null,
             'image'            => [$this->featured_image ? asset('storage/' . $this->featured_image) : asset('og-image.png')],
-            'author'           => ['@type' => 'Person', 'name' => $this->author->name ?? 'Scalify Intelligence'],
+            'author'           => \App\Support\BlogAuthor::jsonLd($this),
             'publisher'        => [
                 '@type' => 'Organization',
                 'name'  => 'Scalify Intelligence',

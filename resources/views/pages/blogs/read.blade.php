@@ -9,7 +9,7 @@
 <meta name="keywords" content="{{ implode(', ', $blog->tag_list) }}" />
 @endif
 
-<meta name="author" content="{{ $blog->author->name ?? 'Scalify Intelligence' }}" />
+<meta name="author" content="{{ $author['name'] }}" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <link rel="canonical" href="{{ url()->current() }}" />
 
@@ -269,15 +269,23 @@
                         <!-- Author & Meta -->
                         <div class="flex items-center justify-between pb-6 border-b border-white/5 mb-8">
                             <div class="flex items-center gap-3 min-w-0">
+                                @if ($author['image'])
+                                <img src="{{ $author['image'] }}" alt="{{ $author['name'] }}" class="w-10 h-10 rounded-full object-cover object-top border border-white/15 shadow-md flex-shrink-0" width="40" height="40" loading="lazy" decoding="async" />
+                                @else
                                 <div class="w-10 h-10 rounded-full bg-brand-accent flex items-center justify-center text-white font-bold text-sm shadow-md flex-shrink-0">
-                                    {{ substr($blog->author->name ?? 'A', 0, 1) }}
+                                    {{ mb_substr($author['name'], 0, 1) }}
                                 </div>
+                                @endif
                                 <div class="min-w-0 flex flex-col justify-center">
                                     <p class="font-semibold text-white/90 text-[13px] leading-tight truncate">
-                                        {{ $blog->author->name ?? 'Admin' }}
+                                        @if ($author['url'])<a href="{{ $author['url'] }}" rel="author" class="hover:text-brand-accent transition-colors">{{ $author['name'] }}</a>@else{{ $author['name'] }}@endif
                                     </p>
                                     <p class="text-[11px] text-white/50 font-medium leading-tight truncate mt-0.5">
-                                        {{ $blog->published_at?->format('d M Y') }} &bull; {{ $blog->reading_time ?? '5' }} min read
+                                        <time datetime="{{ ($blog->published_at ?? $blog->created_at)->toIso8601String() }}">{{ ($blog->published_at ?? $blog->created_at)->translatedFormat('d M Y') }}</time>
+                                        @if ($updatedAt)
+                                        &bull; Diperbarui <time datetime="{{ $updatedAt->toIso8601String() }}">{{ $updatedAt->translatedFormat('d M Y') }}</time>
+                                        @endif
+                                        &bull; {{ $blog->reading_time ?? '5' }} min read
                                     </p>
                                 </div>
                             </div>
@@ -542,6 +550,31 @@
                                 @endforeach
                             </ul>
                         </div>
+                        @endif
+
+                        <!-- Tentang penulis (E-E-A-T: siapa yang menulis & kenapa layak dipercaya) -->
+                        @if ($author['bio'])
+                        <aside class="mt-10 flex gap-4 sm:gap-5 items-start bg-white/[0.04] border border-white/10 rounded-2xl p-5 sm:p-6" aria-label="Tentang penulis">
+                            @if ($author['image'])
+                            <img src="{{ $author['image'] }}" alt="{{ $author['name'] }}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover object-top border border-white/15 flex-shrink-0" width="64" height="64" loading="lazy" decoding="async" />
+                            @endif
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-bold text-white/40 uppercase tracking-widest mb-1">Ditulis oleh</p>
+                                <p class="font-bold text-white text-base leading-tight">{{ $author['name'] }}</p>
+                                @if ($author['job_title'])
+                                <p class="text-brand-accent text-xs font-semibold mt-0.5">{{ $author['job_title'] }}</p>
+                                @endif
+                                <p class="text-white/60 text-sm leading-relaxed mt-2">{{ $author['bio'] }}</p>
+                                <div class="flex flex-wrap gap-3 mt-3 text-xs">
+                                    @if ($author['url'])
+                                    <a href="{{ $author['url'] }}" rel="author" class="text-white/70 hover:text-brand-accent transition-colors">Profil lengkap &rarr;</a>
+                                    @endif
+                                    @foreach ($author['same_as'] as $profile)
+                                    <a href="{{ $profile }}" target="_blank" rel="noopener me" class="text-white/70 hover:text-brand-accent transition-colors">{{ str_contains($profile, 'linkedin') ? 'LinkedIn' : parse_url($profile, PHP_URL_HOST) }}</a>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </aside>
                         @endif
 
                         <!-- CTA Banner -->
