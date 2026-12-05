@@ -40,6 +40,12 @@ return [
         'token' => env('SCALIFY_OFFICE_TOKEN'),
     ],
 
+    // Nomor WhatsApp milik Scalify: hanya klik ke nomor ini yang dicatat & diberi keterangan halaman asal.
+    'whatsapp' => [
+        'primary' => '6285221694067',
+        'numbers' => ['6285221694067', '6287761036385', '6285254009888'],
+    ],
+
     'qris' => [
         'url' => env('SCALIFY_QRIS_URL', 'http://pay.scalifyintellegence.my.id/api/v1/qris/dynamic'),
         // API key QRIS mengikuti mode Scalify Pay (lihat ScalifyPayService::getApiKey()).

@@ -115,3 +115,6 @@ Route::prefix('scalify-office')->middleware([ScalifyOfficeToken::class, 'throttl
     Route::post('/service-orders/{orderId}/settlement', [ScalifyOfficeServiceController::class, 'settlement']);
     Route::post('/demo-websites', [ScalifyOfficeServiceController::class, 'demoWebsite']);
 });
+
+// Pelacak klik tombol WhatsApp ke nomor Scalify (dikirim navigator.sendBeacon dari halaman publik)
+Route::post('/track/wa-click', [App\Http\Controllers\Api\WaClickController::class, 'store'])->middleware('throttle:30,1')->name('api.track.wa_click');

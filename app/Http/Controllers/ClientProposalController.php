@@ -18,7 +18,8 @@ class ClientProposalController extends Controller
             abort(404, "Tema landing page untuk kategori {$categorySlug} belum tersedia.");
         }
 
-        return view("client-proposals.{$categorySlug}.landing", compact('client'));
+        // Demo per prospek (nama usaha asli) & contoh: jangan diindeks mesin pencari.
+        return response()->view("client-proposals.{$categorySlug}.landing", compact('client'))->header('X-Robots-Tag', 'noindex, nofollow');
     }
 
     public function proposal($slug)
@@ -31,7 +32,7 @@ class ClientProposalController extends Controller
             abort(404, "Tema proposal untuk kategori {$categorySlug} belum tersedia.");
         }
 
-        return view("client-proposals.{$categorySlug}.proposal", compact('client'));
+        return response()->view("client-proposals.{$categorySlug}.proposal", compact('client'))->header('X-Robots-Tag', 'noindex, nofollow');
     }
 
     public function landingCafe($slug)

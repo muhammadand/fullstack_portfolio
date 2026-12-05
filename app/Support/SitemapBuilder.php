@@ -30,6 +30,7 @@ class SitemapBuilder
         ['/s/blogs', Url::CHANGE_FREQUENCY_DAILY, 0.9],
         ['/s/portfolio', Url::CHANGE_FREQUENCY_WEEKLY, 0.9],
         ['/s/careers', Url::CHANGE_FREQUENCY_WEEKLY, 0.8],
+        ['/jasa-pembuatan-website', Url::CHANGE_FREQUENCY_WEEKLY, 0.9],
     ];
 
     public static function path(): string
@@ -54,6 +55,13 @@ class SitemapBuilder
                 ->setLastModificationDate(\Illuminate\Support\Carbon::parse($modified))
                 ->setChangeFrequency($freq)
                 ->setPriority($priority));
+        }
+
+        // Halaman "Jasa Pembuatan Website [Jenis Usaha]" (calon klien siap beli)
+        foreach (array_keys(\App\Support\NichePages::all()) as $niche) {
+            $sitemap->add(Url::create(self::url("/jasa-pembuatan-website/{$niche}"))
+                ->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY)
+                ->setPriority(0.9));
         }
 
         Blog::published()->where('published_at', '<=', now())

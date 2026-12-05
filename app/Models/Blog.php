@@ -229,4 +229,28 @@ class Blog extends Model
             'dateModified'     => ($this->updated_at ?? $this->published_at)?->toIso8601String(),
         ], fn ($v) => $v !== null);
     }
+
+    /**
+     * Ajakan konsultasi di artikel. Artikel tanpa business category (mis. dari API AI research)
+     * tetap mendapat ajakan umum pembuatan website, supaya pembaca tidak pergi tanpa tombol kontak.
+     *
+     * @return array{title: string, text: string, url: string}
+     */
+    public function cta(): array
+    {
+        $cat = $this->businessCategory;
+        $title = $cat ? "Tertarik Membuat {$cat->name}?" : 'Butuh website yang mendatangkan pelanggan?';
+        $text = $cat
+            ? ($cat->wa_template ?: "Halo, saya tertarik dengan layanan {$cat->name}")
+            : 'Halo Scalify, saya baru membaca artikel di blog dan ingin konsultasi pembuatan website untuk usaha saya.';
+        if ($this->affiliate_id && $this->affiliate) {
+            $text .= " (Ref: {$this->affiliate->affiliate_code})";
+        }
+
+        return [
+            'title' => $title,
+            'text' => $text,
+            'url' => 'https://wa.me/'.config('services.whatsapp.primary').'?text='.rawurlencode($text),
+        ];
+    }
 }

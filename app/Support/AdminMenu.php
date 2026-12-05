@@ -102,6 +102,11 @@ class AdminMenu
 'icon' => 'fa-solid fa-user-group',
 ],
 [
+'label' => 'Leads WhatsApp',
+'route' => 'admin.wa_clicks.index',
+'icon' => 'fa-brands fa-whatsapp',
+],
+[
 'label' => 'CV Service',
 'route' => 'admin.cv_service.index',
 'icon' => 'fa-solid fa-id-card',

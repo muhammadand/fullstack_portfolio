@@ -161,7 +161,7 @@
     @stack('styles')
 </head>
 
-<body class="bg-brand-dark text-white font-sans overflow-x-hidden scroll-smooth">
+<body class="bg-brand-dark text-white font-sans overflow-x-hidden scroll-smooth" data-wa-track data-wa-numbers="{{ implode(',', config('services.whatsapp.numbers', [])) }}">
 
     <div class="@hasSection('hide_navbar_mobile') hidden md:block @endif">
         @include('layouts.navbar')
@@ -170,7 +170,6 @@
         @yield('content')
     </main>
     <div class="@hasSection('hide_footer_mobile') hidden md:block @endif">
-        @php $footerProposals = \App\Models\ClientProposal::take(3)->get(['slug', 'brand_name']); @endphp
         <footer class="bg-brand-navy border-t border-white/5 pt-12 pb-6 px-4 sm:px-6 lg:px-8 text-white/60 text-xs">
             <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-[1.3fr_1fr_1fr_1.3fr] gap-x-6 gap-y-8 md:gap-x-10 mb-8">
 
@@ -203,17 +202,18 @@
                     </a>
                 </nav>
 
-                {{-- Project Khusus (dinamis dari database) --}}
-                @if($footerProposals->isNotEmpty())
-                <nav aria-label="Project khusus" class="flex flex-col gap-2.5">
-                    <h3 class="text-white/80 font-bold text-[11px] tracking-wider uppercase mb-0.5">Project Khusus</h3>
-                    @foreach($footerProposals as $proposal)
-                    <a href="{{ route('landing.dynamic', $proposal->slug) }}" class="flex items-center gap-2 text-white/60 hover:text-white transition-colors min-w-0">
-                        <i class="fa-solid fa-globe text-brand-accent/80 text-[11px] w-4 text-center"></i><span class="truncate">{{ $proposal->brand_name }}</span>
+                {{-- Website per jenis usaha (halaman SEO calon klien) --}}
+                <nav aria-label="Website per jenis usaha" class="flex flex-col gap-2.5">
+                    <h3 class="text-white/80 font-bold text-[11px] tracking-wider uppercase mb-0.5">Website Usaha</h3>
+                    @foreach(array_slice(\App\Support\NichePages::all(), 0, 4, true) as $nicheSlug => $niche)
+                    <a href="{{ route('niche.show', $nicheSlug) }}" class="flex items-center gap-2 text-white/60 hover:text-white transition-colors min-w-0">
+                        <i class="fa-solid {{ $niche['icon'] }} text-brand-accent/80 text-[11px] w-4 text-center"></i><span class="truncate">Website {{ $niche['short'] }}</span>
                     </a>
                     @endforeach
+                    <a href="{{ route('niche.index') }}" class="flex items-center gap-2 text-brand-accent hover:text-white transition-colors min-w-0">
+                        <i class="fa-solid fa-arrow-right text-[11px] w-4 text-center"></i><span class="truncate">Semua jenis usaha</span>
+                    </a>
                 </nav>
-                @endif
 
                 {{-- Kontak: tombol ringkas, 2 kolom di mobile --}}
                 <div class="col-span-2 md:col-span-1 flex flex-col gap-3">

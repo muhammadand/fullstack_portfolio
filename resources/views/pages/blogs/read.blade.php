@@ -233,6 +233,10 @@
 @endpush
 
 @section('content')
+{{-- Tombol WhatsApp melayang (HP & desktop) --}}
+<a href="{{ $cta['url'] }}" target="_blank" rel="noopener" data-wa-placement="blog-floating" aria-label="Konsultasi via WhatsApp" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 pl-4 pr-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-[0_8px_30px_rgba(16,185,129,0.45)] transition-all hover:scale-105">
+    <i class="fa-brands fa-whatsapp text-xl"></i><span class="hidden sm:inline">Konsultasi Gratis</span>
+</a>
 <div class="min-h-screen bg-brand-dark pt-28 pb-32">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Breadcrumb -->
@@ -577,27 +581,24 @@
                         </aside>
                         @endif
 
-                        <!-- CTA Banner -->
-                        @if($blog->businessCategory)
+                        <!-- CTA Banner: selalu tampil (pesan umum bila artikel tanpa business category) -->
                         <div class="mt-12 bg-gradient-to-br from-blue-900 to-slate-900 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden text-center text-white border border-brand-accent/20">
-                            <div class="absolute -right-12 -top-12 w-40 h-40 bg-white/100/30 rounded-full blur-3xl pointer-events-none"></div>
+                            <div class="absolute -right-12 -top-12 w-40 h-40 bg-blue-500/30 rounded-full blur-3xl pointer-events-none"></div>
                             <div class="absolute -left-12 -bottom-12 w-40 h-40 bg-purple-500/30 rounded-full blur-3xl pointer-events-none"></div>
 
-                            <h3 class="text-lg font-bold mb-3 relative z-10">Tertarik Membuat {{ $blog->businessCategory->name }}?</h3>
-                            <p class="text-white/30 mb-6 max-w-lg mx-auto relative z-10 text-sm sm:text-base leading-relaxed">Konsultasikan kebutuhan digital Anda bersama tim profesional kami dan dapatkan penawaran spesial!</p>
+                            <h3 class="text-lg sm:text-xl font-bold mb-3 relative z-10">{{ $cta['title'] }}</h3>
+                            <p class="text-white/70 mb-5 max-w-lg mx-auto relative z-10 text-sm sm:text-base leading-relaxed">Konsultasi gratis dengan tim Scalify. Website jadi mulai 3–5 hari kerja, harga transparan mulai {{ \App\Support\ServiceCatalog::rupiah(\App\Support\ServiceCatalog::setupPrice('website_silver')) }}, bayar DP 50%.</p>
+                            <ul class="relative z-10 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-white/80 mb-6">
+                                <li><i class="fa-solid fa-check text-emerald-400 mr-1"></i>Domain + hosting</li>
+                                <li><i class="fa-solid fa-check text-emerald-400 mr-1"></i>Tampil rapi di HP</li>
+                                <li><i class="fa-solid fa-check text-emerald-400 mr-1"></i>Siap muncul di Google</li>
+                            </ul>
 
-                            @php
-                            $waText = $blog->businessCategory->wa_template ?? "Halo, saya tertarik dengan layanan " . $blog->businessCategory->name;
-                            if ($blog->affiliate_id && $blog->affiliate) {
-                            $waText .= " (Ref: " . $blog->affiliate->affiliate_code . ")";
-                            }
-                            @endphp
-
-                            <a href="https://wa.me/6285221694067?text={{ urlencode($waText) }}" target="_blank" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl shadow-[0_0_20px_rgba(249,115,22,0.4)] transition-all transform hover:scale-105 active:scale-95 relative z-10 text-sm sm:text-base">
+                            <a href="{{ $cta['url'] }}" target="_blank" rel="noopener" data-wa-placement="blog-cta" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all transform hover:scale-105 active:scale-95 relative z-10 text-sm sm:text-base">
                                 <i class="fa-brands fa-whatsapp text-xl"></i> Konsultasi Gratis Sekarang
                             </a>
+                            <p class="relative z-10 mt-3 text-[11px] text-white/50">Atau <a href="{{ route('niche.index') }}" class="underline hover:text-white">lihat contoh website sesuai jenis usaha</a></p>
                         </div>
-                        @endif
                     </div>
                 </article>
             </div>
@@ -605,6 +606,16 @@
             <!-- Sidebar -->
             <aside class="lg:col-span-4">
                 <div class="sticky top-28 space-y-8">
+                    <!-- Ajakan konsultasi (sidebar) -->
+                    <div class="bg-gradient-to-br from-blue-600/25 to-indigo-600/10 border border-brand-accent/30 rounded-3xl p-6">
+                        <p class="text-[11px] font-bold text-brand-accent uppercase tracking-widest mb-2">Scalify Intelligence</p>
+                        <h3 class="font-bold text-white text-lg leading-snug mb-2">Mau website seperti yang dibahas di artikel ini?</h3>
+                        <p class="text-white/65 text-sm leading-relaxed mb-4">Kami bantu dari desain sampai online. Konsultasi gratis, tanpa kewajiban.</p>
+                        <a href="{{ $cta['url'] }}" target="_blank" rel="noopener" data-wa-placement="blog-sidebar" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition-colors">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Chat WhatsApp
+                        </a>
+                    </div>
+
                     <!-- Recent Articles -->
                     <div class="bg-brand-navy border border-white/10 rounded-3xl shadow-xl p-6 sm:p-8">
                         <h3 class="text-lg font-sans font-bold text-white mb-6 flex items-center gap-3">

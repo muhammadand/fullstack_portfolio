@@ -231,6 +231,9 @@
 {{-- 3. Katalog Solusi Website Kami (6 Layanan Utama) --}}
 @include('company.partials.solutions')
 
+{{-- Website per jenis usaha (halaman SEO calon klien) --}}
+@include('company.partials.niches')
+
 {{-- 4. Tech Stack & Infrastruktur Marquee --}}
 @include('company.partials.tech_stack')
 

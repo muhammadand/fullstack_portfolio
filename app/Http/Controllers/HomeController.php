@@ -121,7 +121,9 @@ class HomeController extends Controller
         $published = $blog->published_at ?? $blog->created_at;
         $updatedAt = $blog->updated_at && $published && $blog->updated_at->gt($published->copy()->addDay()) ? $blog->updated_at : null;
 
-        return view('pages.blogs.read', compact('blog', 'related', 'author', 'updatedAt'));
+        $cta = $blog->cta();
+
+        return view('pages.blogs.read', compact('blog', 'related', 'author', 'updatedAt', 'cta'));
     }
 
     /**

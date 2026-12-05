@@ -124,6 +124,9 @@ Route::prefix('admin/customer-withdrawals')->name('admin.customer_withdrawals.')
     Route::post('/{withdrawal}/reject', [App\Http\Controllers\Admin\CustomerWithdrawalController::class, 'reject'])->whereNumber('withdrawal')->name('reject');
 });
 
+// Leads WhatsApp (admin): klik tombol WA per halaman
+Route::get('admin/wa-clicks', [App\Http\Controllers\Admin\WaClickController::class, 'index'])->name('admin.wa_clicks.index')->middleware('auth');
+
 // Customers (admin): daftar & detail
 Route::prefix('admin/customers')->name('admin.customers.')->middleware('auth')->group(function () {
     Route::get('/', [App\Http\Controllers\Admin\CustomerController::class, 'index'])->name('index');
@@ -204,6 +207,11 @@ Route::redirect('landing/careers/{slug}', '/s/careers/{slug}', 301);
 
 //blogs user
 Route::get('s/blogs', [HomeController::class, 'blogs'])->name('landing.blogs');
+// Halaman "Jasa Pembuatan Website [Jenis Usaha]" untuk calon klien dari Google
+Route::get('jasa-pembuatan-website', [App\Http\Controllers\NicheController::class, 'index'])->name('niche.index');
+Route::get('jasa-pembuatan-website/{slug}', [App\Http\Controllers\NicheController::class, 'show'])->name('niche.show');
+Route::get('jasa-pembuatan-website/{slug}/contoh', [App\Http\Controllers\NicheController::class, 'example'])->name('niche.example');
+
 // Ringkasan situs untuk asisten AI (llmstxt.org)
 Route::get('llms.txt', fn () => response(\App\Support\LlmsTxt::render(), 200, ['Content-Type' => 'text/plain; charset=UTF-8', 'Cache-Control' => 'public, max-age=3600']))->name('llms.txt');
 Route::get('s/blogs/tag/{tag}', [HomeController::class, 'blogTag'])->name('blogs.tag');
