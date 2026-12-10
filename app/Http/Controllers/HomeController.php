@@ -91,7 +91,14 @@ class HomeController extends Controller
         $blog = Blog::published()
             ->where('slug', $slug)
             ->with(['author', 'category'])
-            ->firstOrFail();
+            ->first();
+
+        if (! $blog) {
+            // Link lama (slug dulu ikut berubah saat judul diedit) → 301 ke artikel yang paling mirip, bukan 404.
+            $similar = Blog::similarPublishedSlug($slug);
+
+            return $similar ? redirect()->route('blogs.read', $similar, 301) : abort(404);
+        }
 
         // Hitung view SETELAH halaman terkirim ke browser, supaya pengunjung (dan Googlebot) tidak menunggu
         // query tulis. Hanya 2 query: update langsung (tanpa event model) + upsert harian.

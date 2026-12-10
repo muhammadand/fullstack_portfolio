@@ -6,8 +6,9 @@
 <meta name="description" content="Katalog proyek pembuatan website, landing page berkonversi tinggi, aplikasi web SaaS kustom, dan implementasi metode algoritma & AI (K-Means, C4.5, SPK, RAG) oleh Scalify Intelligence." />
 <meta name="keywords" content="portofolio website, contoh company profile, portofolio web app, implementasi metode k-means, algoritma c4.5 laravel, chatbot ai whatsapp, agency digital indonesia, scalify intelligence" />
 <meta name="author" content="Scalify Intelligence" />
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-<link rel="canonical" href="{{ route('landing.portfolio') }}" />
+{{-- Hasil pencarian tidak diindeks; halaman 2, 3, ... punya canonical sendiri agar artikel lama tetap ditemukan Google. --}}
+<meta name="robots" content="{{ $search ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' }}" />
+<link rel="canonical" href="{{ $portfolios->currentPage() > 1 ? route('landing.portfolio', ['page' => $portfolios->currentPage()]) : route('landing.portfolio') }}" />
 
 {{-- Open Graph / Facebook --}}
 <meta property="og:type" content="website" />

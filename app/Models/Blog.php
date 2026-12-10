@@ -253,4 +253,32 @@ class Blog extends Model
             'url' => 'https://wa.me/'.config('services.whatsapp.primary').'?text='.rawurlencode($text),
         ];
     }
+
+    /**
+     * Slug artikel terbit yang paling mirip dengan slug lama (untuk redirect 301), atau null.
+     * Hanya kemiripan tinggi (≥ 80%) agar tidak mengarahkan ke artikel yang salah.
+     */
+    public static function similarPublishedSlug(string $slug, float $minPercent = 80.0): ?string
+    {
+        $slug = \Illuminate\Support\Str::slug($slug);
+        if (strlen($slug) < 8) {
+            return null;
+        }
+        // Artikel duplikat bernomor ("judul-2") → coba slug dasarnya dulu.
+        $base = preg_replace('/-\d+$/', '', $slug);
+        if ($base !== $slug && static::published()->where('slug', $base)->exists()) {
+            return $base;
+        }
+
+        $best = null;
+        $bestScore = 0.0;
+        static::published()->pluck('slug')->each(function ($candidate) use ($slug, &$best, &$bestScore) {
+            similar_text($slug, $candidate, $percent);
+            if ($percent > $bestScore) {
+                [$best, $bestScore] = [$candidate, $percent];
+            }
+        });
+
+        return $bestScore >= $minPercent ? $best : null;
+    }
 }

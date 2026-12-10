@@ -6,8 +6,9 @@
 <meta name="description" content="Kumpulan artikel, tren desain web, tips UI/UX, dan panduan pembuatan website profesional, landing page konversi tinggi, serta web app kustom untuk bisnis Anda." />
 <meta name="keywords" content="jasa pembuatan website, web development agency, bikin website bisnis, landing page profesional, web application kustom, ui ux design, digital agency indonesia, scalify intelligence" />
 <meta name="author" content="Scalify Intelligence" />
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-<link rel="canonical" href="{{ route('landing.blogs') }}" />
+{{-- Hasil pencarian tidak diindeks; halaman 2, 3, ... punya canonical sendiri agar artikel lama tetap ditemukan Google. --}}
+<meta name="robots" content="{{ $search ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' }}" />
+<link rel="canonical" href="{{ $blogs->currentPage() > 1 ? route('landing.blogs', ['page' => $blogs->currentPage()]) : route('landing.blogs') }}" />
 
 {{-- Open Graph / Facebook --}}
 <meta property="og:type" content="blog" />
