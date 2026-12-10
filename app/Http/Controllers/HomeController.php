@@ -18,20 +18,6 @@ use Illuminate\Http\Request;
 class HomeController extends Controller
 {
 
-    public function landing()
-    {
-        $latestBlogs = Blog::published()
-            ->latest('published_at')
-            ->take(3)
-            ->get();
-        $latestPortfolios = Portfolio::active()
-            ->orderBy('completion_date', 'desc')
-            ->take(3)
-            ->get();
-
-        return view('pages.landing.index', compact('latestBlogs', 'latestPortfolios'));
-    }
-
     public function indexCompanyProfile()
     {
         return response()

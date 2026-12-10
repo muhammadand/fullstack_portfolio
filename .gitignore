@@ -24,3 +24,5 @@ yarn-error.log
 
 # Ditulis otomatis oleh App\Support\SitemapBuilder (dikecualikan juga dari deploy FTP)
 /public/sitemap.xml
+
+.DS_Store
