@@ -45,7 +45,10 @@
     <meta name="twitter:description" content="Kami mengintegrasikan AI, sains data, dan otomasi ke sistem operasional Anda. Skalakan bisnis tanpa batas — biarkan algoritma yang bekerja." />
     <meta name="twitter:image" content="{{ asset('og-image.png') }}" />
     @endif
+    {{-- Canonical bawaan hanya bila halaman belum menentukan sendiri (dua canonical = diabaikan Google) --}}
+    @unless(str_contains((string) ($meta_tags ?? '').$__env->yieldContent('meta_tags').$__env->yieldPushContent('meta'), 'rel="canonical"'))
     <link rel="canonical" href="{{ url()->current() }}" />
+    @endunless
 
     {{-- ===== SEO: JSON-LD Structured Data ===== --}}
     @verbatim

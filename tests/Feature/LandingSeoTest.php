@@ -87,6 +87,14 @@ class LandingSeoTest extends TestCase
         $this->assertStringContainsString('href="#integrasi"', $html);
     }
 
+    public function test_pages_with_own_canonical_do_not_get_a_second_one_from_layout(): void
+    {
+        foreach (['/s/blogs', '/s/portfolio', '/s/careers', '/google-review-card'] as $path) {
+            $html = $this->get($path)->assertOk()->getContent();
+            $this->assertSame(1, substr_count($html, 'rel="canonical"'), "Canonical ganda di $path");
+        }
+    }
+
     public function test_old_service_page_redirects_permanently_to_pricing_on_home(): void
     {
         $this->get('/service')->assertStatus(301)->assertRedirect('/#layanan');

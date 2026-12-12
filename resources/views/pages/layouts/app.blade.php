@@ -29,7 +29,10 @@
     <meta name="twitter:description" content="Scalify Intelligence menghadirkan solusi kecerdasan buatan, otomasi bisnis, chatbot AI, dan analisis data." />
     <meta name="twitter:image" content="{{ asset('og-image.png') }}" />
     @endif
+    {{-- Canonical bawaan hanya bila halaman belum menentukan sendiri (dua canonical = diabaikan Google) --}}
+    @unless(str_contains((string) ($meta_tags ?? '').$__env->yieldContent('meta_tags').$__env->yieldPushContent('meta'), 'rel="canonical"'))
     <link rel="canonical" href="{{ url()->current() }}" />
+    @endunless
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.3/cdn.min.js" defer></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
