@@ -69,6 +69,29 @@ class LandingSeoTest extends TestCase
         $this->assertStringEndsWith('/#organization', $founder['worksFor']['@id']);
     }
 
+    public function test_integration_section_is_shown_right_after_hero_with_all_channels(): void
+    {
+        $html = $this->html();
+
+        $hero = strpos($html, '<h1');
+        $integration = strpos($html, 'id="integrasi"');
+        $this->assertNotFalse($integration);
+        $this->assertGreaterThan($hero, $integration);
+        // Section kedua di halaman: di antara hero dan integrasi hanya ada tag <section milik integrasi sendiri.
+        $this->assertSame(1, substr_count(substr($html, $hero, $integration - $hero), "<section"));
+
+        $section = substr($html, $integration, strpos($html, '</section>', $integration) - $integration);
+        foreach (['Shopee', 'Tokopedia', 'Shopify', 'WhatsApp', 'Instagram', 'Facebook', 'Threads', 'TikTok', 'Telegram'] as $channel) {
+            $this->assertStringContainsString($channel, $section);
+        }
+        $this->assertStringContainsString('href="#integrasi"', $html);
+    }
+
+    public function test_old_service_page_redirects_permanently_to_pricing_on_home(): void
+    {
+        $this->get('/service')->assertStatus(301)->assertRedirect('/#layanan');
+    }
+
     public function test_external_links_opened_in_new_tab_use_noopener(): void
     {
         preg_match_all('#<a\b[^>]*target="_blank"[^>]*>#', $this->html(), $m);

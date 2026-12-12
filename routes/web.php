@@ -224,8 +224,8 @@ Route::get('s/portfolio/{slug}', [HomeController::class, 'readPortfolio'])->name
 Route::get('s/careers', [App\Http\Controllers\CareersController::class, 'listCareers'])->name('landing.careers');
 Route::get('s/careers/{slug}', [App\Http\Controllers\CareersController::class, 'getByslug'])->name('careers.read');
 
-//service users
-Route::get('service', [HomeController::class, 'service'])->name('service');
+// Halaman /service lama sudah dihapus — paket layanan ada di beranda (#layanan). 301 agar link lama & Google tidak 404.
+Route::redirect('service', '/#layanan', 301);
 //about users
 Route::get('about', [HomeController::class, 'about'])->name('about');
 //contact users

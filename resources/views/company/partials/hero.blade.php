@@ -23,7 +23,7 @@
 
         {{-- Subtitle / Description --}}
         <p class="section-lead max-w-2xl mb-9">
-            Sejak 2020, kami membantu ratusan pelaku usaha, brand, dan korporat menjelajahi transformasi digital dengan website berkelas internasional, harga transparan, performa kilat, dan layanan penuh dari tim ahli.
+            Sejak 2020, kami membangun website, web app, dan sistem automasi untuk bisnis Indonesia — lalu <strong class="text-white font-semibold">menghubungkan Shopee, Tokopedia, Shopify, WhatsApp, Instagram, Facebook, Threads, TikTok &amp; Telegram jadi satu sistem terintegrasi</strong>. Harga transparan, performa kilat, didampingi tim ahli.
         </p>
 
         {{-- CTA Buttons --}}
@@ -33,9 +33,9 @@
                 <span>Konsultasi Proyek Sekarang</span>
                 <span class="btn-arrow w-5 h-5 bg-white/20 rounded-full flex items-center justify-center text-[10px]" aria-hidden="true">→</span>
             </a>
-            <a href="{{ route('landing.portfolio') }}" class="inline-flex items-center gap-2 bg-white/5 border border-white/15 hover:bg-white/10 text-white/90 hover:text-white text-sm font-semibold px-5 sm:px-6 py-3.5 rounded-full hover:-translate-y-0.5 transition-all duration-300">
-                <i class="fa-solid fa-eye text-cyan-400 text-xs"></i>
-                <span>Lihat Portofolio</span>
+            <a href="#integrasi" class="inline-flex items-center gap-2 bg-white/5 border border-white/15 hover:bg-white/10 text-white/90 hover:text-white text-sm font-semibold px-5 sm:px-6 py-3.5 rounded-full hover:-translate-y-0.5 transition-all duration-300">
+                <i class="fa-solid fa-diagram-project text-cyan-400 text-xs"></i>
+                <span>Lihat Integrasi Sistem</span>
             </a>
             <a href="#google-review-card" class="inline-flex items-center gap-2 bg-white/5 border border-white/15 hover:border-brand-accent/40 hover:bg-white/10 text-white/90 hover:text-white text-sm font-semibold px-5 sm:px-6 py-3.5 rounded-full hover:-translate-y-0.5 transition-all duration-300">
                 <i class="fa-solid fa-qrcode text-brand-accent text-xs"></i>

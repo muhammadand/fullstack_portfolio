@@ -22,7 +22,6 @@ class SitemapBuilder
     /** [path, changefreq, priority] */
     private const STATIC_PAGES = [
         ['/', Url::CHANGE_FREQUENCY_DAILY, 1.0],
-        ['/service', Url::CHANGE_FREQUENCY_WEEKLY, 0.8],
         ['/about', Url::CHANGE_FREQUENCY_MONTHLY, 0.7],
         ['/contact', Url::CHANGE_FREQUENCY_MONTHLY, 0.7],
         ['/layanan/scm', Url::CHANGE_FREQUENCY_MONTHLY, 0.8],

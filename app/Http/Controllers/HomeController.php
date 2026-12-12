@@ -305,10 +305,6 @@ class HomeController extends Controller
     }
 
 
-    public function service()
-    {
-        return view('pages.service.index');
-    }
     public function about()
     {
         return view('pages.about.index');

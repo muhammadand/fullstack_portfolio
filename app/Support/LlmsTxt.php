@@ -41,7 +41,7 @@ class LlmsTxt
             '## Halaman utama',
             '',
             '- [Beranda]('.url('/').'): layanan, paket harga, portofolio, profil pendiri, FAQ',
-            '- [Layanan & paket]('.route('service').'): rincian paket website, automation, dan Konten Autopilot',
+            '- [Paket layanan]('.url('/').'#layanan): paket harga pembuatan website',
             '- [Portofolio]('.route('landing.portfolio').'): contoh website dan sistem yang sudah dibuat',
             '- [Google Review Card]('.route('landing.google_review_card').'): kartu QR untuk menambah ulasan Google, Rp20.000',
             '- [Blog]('.route('landing.blogs').'): artikel seputar website, SEO, dan digitalisasi UMKM',

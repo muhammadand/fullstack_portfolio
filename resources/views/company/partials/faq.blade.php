@@ -40,6 +40,25 @@
                 </div>
             </div>
 
+            {{-- FAQ 6: Integrasi Sistem Omnichannel --}}
+            <div class="card-ui bg-brand-navy/60 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300">
+                <button @click="activeFaq = (activeFaq === 6 ? null : 6)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer">
+                    <span class="font-bold text-sm sm:text-base text-white">Apakah Scalify bisa mengintegrasikan marketplace dan sosial media ke satu sistem?</span>
+                    <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0 text-brand-accent transition-transform duration-300" :class="activeFaq === 6 ? 'rotate-180 bg-brand-accent/20' : ''">
+                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </div>
+                </button>
+                <div x-show="activeFaq === 6" x-collapse x-cloak class="px-5 sm:px-6 pb-6 text-white/70 text-xs sm:text-sm leading-relaxed border-t border-white/5 pt-4">
+                    <strong>Bisa.</strong> Semua kanal bisnis Anda kami hubungkan ke satu sistem:
+                    <ul class="list-disc pl-5 mt-2 space-y-1.5 text-white/80">
+                        <li><strong>Marketplace &amp; toko online:</strong> Shopee, Tokopedia, Shopify, dan website Anda — stok dan pesanan tersinkron otomatis.</li>
+                        <li><strong>Chat pelanggan:</strong> WhatsApp, DM Instagram, Messenger Facebook, dan Telegram masuk ke satu inbox, dibalas bot AI 24 jam.</li>
+                        <li><strong>Konten &amp; digital marketing:</strong> satu konten diposting serentak ke Instagram, Facebook, Threads, dan TikTok.</li>
+                        <li><strong>Laporan:</strong> omzet, performa konten, dan leads dipantau dari satu dashboard.</li>
+                    </ul>
+                </div>
+            </div>
+
             {{-- FAQ 2: Khusus Mahasiswa & Peneliti (Implementasi Metode) --}}
             <div class="card-ui bg-brand-navy/60 border border-white/10 rounded-2xl overflow-hidden transition-all duration-300">
                 <button @click="activeFaq = (activeFaq === 2 ? null : 2)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer">
