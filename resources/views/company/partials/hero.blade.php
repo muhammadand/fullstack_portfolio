@@ -37,11 +37,14 @@
                 <i class="fa-solid fa-diagram-project text-cyan-400 text-xs"></i>
                 <span>Lihat Integrasi Sistem</span>
             </a>
+            {{-- Disembunyikan sementara di beranda (config/landing.php) --}}
+            @unless(config('landing.hide_review_card'))
             <a href="#google-review-card" class="inline-flex items-center gap-2 bg-white/5 border border-white/15 hover:border-brand-accent/40 hover:bg-white/10 text-white/90 hover:text-white text-sm font-semibold px-5 sm:px-6 py-3.5 rounded-full hover:-translate-y-0.5 transition-all duration-300">
                 <i class="fa-solid fa-qrcode text-brand-accent text-xs"></i>
                 <span>Google Review Card</span>
                 <span class="px-2 py-0.5 bg-blue-500/20 text-brand-accent border border-blue-400/30 text-[10px] font-bold rounded-full">Rp 20.000</span>
             </a>
+            @endunless
         </div>
 
         {{-- ══════════════════════════════════════════════════

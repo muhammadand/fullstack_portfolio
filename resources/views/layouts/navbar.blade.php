@@ -1,6 +1,10 @@
 <style>[x-cloak]{display:none!important}</style>
 @php
     $isTopupArea = request()->routeIs('topup.*');
+    // Beranda: Top Up Game & Google Review Card disembunyikan sementara (config/landing.php), halaman lain tetap.
+    $isHome = request()->routeIs('index.company.profile');
+    $hideTopup = $isHome && config('landing.hide_topup');
+    $hideReviewCard = $isHome && config('landing.hide_review_card');
     $customer = auth('customer')->user();
 @endphp
 
@@ -20,7 +24,7 @@
     </a>
     @endif
 </div>
-@else
+@elseif(! $hideReviewCard)
 {{-- Top Announcement Bar (Promo Banner) --}}
 <div class="bg-gradient-to-r from-blue-700 via-indigo-600 to-blue-600 text-white text-[11px] sm:text-xs font-semibold py-2 px-3 sm:px-4 text-center relative z-50 overflow-hidden shadow-sm">
     <a href="{{ route('landing.google_review_card') }}" class="flex items-center justify-center gap-2 hover:underline transition-all group">
@@ -123,6 +127,7 @@
                             </div>
 
                             {{-- Featured Promo Card: Google Review Card --}}
+                            @unless($hideReviewCard)
                             <div class="pt-2 border-t border-white/5">
                                 <a href="{{ route('landing.google_review_card') }}" class="flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-blue-600/15 to-indigo-600/15 hover:from-blue-600/25 hover:to-indigo-600/25 border border-blue-500/30 transition-all group/card">
                                     <div class="flex items-center gap-3">
@@ -143,6 +148,7 @@
                                     </div>
                                 </a>
                             </div>
+                            @endunless
 
                             {{-- Footer Dropdown --}}
                             <div class="mt-2 pt-2 border-t border-white/5 flex items-center justify-between px-2.5 text-[11px]">
@@ -164,9 +170,11 @@
                     Portofolio
                 </a>
                 @endunless
+                @unless($hideTopup)
                 <a href="{{ route('topup.index') }}" class="px-3 xl:px-3.5 py-2 rounded-xl text-xs xl:text-sm font-medium text-white/80 hover:text-white hover:bg-white/5 transition-all whitespace-nowrap">
                     Top-Up Game
                 </a>
+                @endunless
 
                 @unless($isTopupArea)
                 {{-- Dropdown: Program & Karir --}}
@@ -390,11 +398,13 @@
 
             <a href="{{ route('index.company.profile') }}" class="mobile-nav-link text-sm text-white/90 font-medium px-3.5 py-2.5 rounded-xl hover:bg-white/5 transition-all">Home</a>
 
+            @unless($hideTopup)
             {{-- Top-Up Game: selalu tampil di menu HP (sama seperti desktop). --}}
             <a href="{{ route('topup.index') }}" class="mobile-nav-link flex items-center justify-between text-sm font-medium px-3.5 py-2.5 rounded-xl transition-all {{ $isTopupArea ? 'bg-white/5 text-white' : 'text-white/90 hover:bg-white/5' }}" data-mobile-topup>
                 <span class="flex items-center gap-2.5"><i class="fa-solid fa-gamepad text-indigo-400 w-4 text-center"></i> Top-Up Game</span>
                 <span class="px-2 py-0.5 bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 text-[10px] font-bold rounded-full">Instan</span>
             </a>
+            @endunless
 
             @unless($isTopupArea)
             {{-- Mobile Collapsible: Layanan --}}
@@ -420,11 +430,13 @@
                 </div>
             </div>
 
+            @unless($hideReviewCard)
             {{-- Google Review Card Mobile Banner --}}
             <a href="{{ route('landing.google_review_card') }}" class="mobile-nav-link flex items-center justify-between text-xs font-semibold text-white/90 bg-white/5 border border-white/10 px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition-all">
                 <span class="flex items-center gap-2.5"><i class="fa-solid fa-qrcode text-brand-accent text-sm"></i> Google Review Card Siap Cetak</span>
                 <span class="px-2 py-0.5 bg-blue-500/20 text-brand-accent border border-blue-400/30 text-[10px] font-bold rounded-full">Rp 20.000</span>
             </a>
+            @endunless
 
             <a href="{{ route('landing.portfolio') }}" class="mobile-nav-link text-sm text-white/90 font-medium px-3.5 py-2.5 rounded-xl hover:bg-white/5 transition-all">Portofolio Klien</a>
             <a href="{{ route('index.company.profile') }}#produk-live" class="mobile-nav-link text-sm text-white/90 font-medium px-3.5 py-2.5 rounded-xl hover:bg-white/5 transition-all">Produk Live</a>
