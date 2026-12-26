@@ -1,8 +1,10 @@
 <?php
 
 /*
- * Tampilan beranda (/). Fitur & halamannya sendiri (/topup, /google-review-card) tetap jalan;
- * ini hanya menyembunyikan tombol, link menu, dan promo-nya DI BERANDA. Ubah ke false untuk menampilkannya lagi.
+ * Promo yang disembunyikan sementara. Ubah ke false untuk menampilkannya lagi.
+ * - hide_topup: link Top Up Game disembunyikan di beranda saja, halaman top up tetap jalan.
+ * - hide_review_card: tombol, menu, dan promo Google Review Card disembunyikan di semua halaman publik.
+ *   Halamannya sendiri dialihkan ke beranda di routes/web.php.
  */
 return [
     'hide_topup' => true,

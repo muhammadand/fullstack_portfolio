@@ -247,8 +247,12 @@ Route::get('/admin/cv-service', [CvServiceController::class, 'adminCvService'])-
 Route::get('/partner-program', [HomeController::class, 'partnerProgram'])->name('partner.program');
 
 // Promo Spesial: Beli Google Review Card Siap Cetak (Rp 20.000)
-Route::get('/google-review-card', [HomeController::class, 'googleReviewCard'])->name('landing.google_review_card');
-Route::get('/beli-google-card', [HomeController::class, 'googleReviewCard']);
+// DINONAKTIFKAN SEMENTARA: halamannya dialihkan ke beranda. Untuk menampilkan lagi, buka komentar 2 baris ini,
+// hapus 2 baris redirect di bawahnya, lalu ubah 'hide_review_card' ke false di config/landing.php.
+// Route::get('/google-review-card', [HomeController::class, 'googleReviewCard'])->name('landing.google_review_card');
+// Route::get('/beli-google-card', [HomeController::class, 'googleReviewCard']);
+Route::redirect('/google-review-card', '/', 302)->name('landing.google_review_card');
+Route::redirect('/beli-google-card', '/', 302);
 Route::post('/api/google-card/qris', [HomeController::class, 'generateGoogleCardQris'])->name('landing.google_card.qris');
 Route::get('/api/google-card/orders/{orderId}/status', [HomeController::class, 'checkGoogleCardOrderStatus'])->name('landing.google_card.status');
 Route::post('/api/google-card/orders/{orderId}/simulate-paid', [HomeController::class, 'simulateGoogleCardPayment'])->name('landing.google_card.simulate_paid');

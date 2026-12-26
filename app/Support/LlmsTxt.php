@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
  */
 class LlmsTxt
 {
-    public const CACHE_KEY = 'llms_txt_v1';
+    public const CACHE_KEY = 'llms_txt_v2';
     private const MAX_ARTICLES = 100;
 
     public static function render(): string
@@ -43,7 +43,8 @@ class LlmsTxt
             '- [Beranda]('.url('/').'): layanan, paket harga, portofolio, profil pendiri, FAQ',
             '- [Paket layanan]('.url('/').'#layanan): paket harga pembuatan website',
             '- [Portofolio]('.route('landing.portfolio').'): contoh website dan sistem yang sudah dibuat',
-            '- [Google Review Card]('.route('landing.google_review_card').'): kartu QR untuk menambah ulasan Google, Rp20.000',
+            // Halaman Google Review Card sedang dinonaktifkan (routes/web.php):
+            // '- [Google Review Card]('.route('landing.google_review_card').'): kartu QR untuk menambah ulasan Google, Rp20.000',
             '- [Blog]('.route('landing.blogs').'): artikel seputar website, SEO, dan digitalisasi UMKM',
             '- [Jasa pembuatan website per jenis usaha]('.route('niche.index').'): fitur, harga, dan contoh website untuk tiap jenis usaha',
             '',

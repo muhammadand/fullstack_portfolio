@@ -1,10 +1,10 @@
 <style>[x-cloak]{display:none!important}</style>
 @php
     $isTopupArea = request()->routeIs('topup.*');
-    // Beranda: Top Up Game & Google Review Card disembunyikan sementara (config/landing.php), halaman lain tetap.
+    // Disembunyikan sementara (config/landing.php): Top Up Game di beranda saja, Google Review Card di semua halaman.
     $isHome = request()->routeIs('index.company.profile');
     $hideTopup = $isHome && config('landing.hide_topup');
-    $hideReviewCard = $isHome && config('landing.hide_review_card');
+    $hideReviewCard = config('landing.hide_review_card');
     $customer = auth('customer')->user();
 @endphp
 

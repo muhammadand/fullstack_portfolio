@@ -157,7 +157,7 @@ class BlogSeoTest extends TestCase
     {
         $blog = $this->makeBlog(['title' => 'Judul "Kutip" & <Tag> ' . uniqid()]);
         $paths = ['/', '/layanan/scm', '/layanan/template-cv', '/s/blogs', '/s/portfolio', '/s/careers',
-            '/travell', '/google-review-card', '/top-up-game', route('blogs.read', $blog->slug, false)];
+            '/travell', '/top-up-game', route('blogs.read', $blog->slug, false)];
         if ($portfolio = \App\Models\Portfolio::active()->first()) {
             $paths[] = "/s/portfolio/{$portfolio->slug}";
         }

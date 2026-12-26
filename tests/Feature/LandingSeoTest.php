@@ -89,7 +89,7 @@ class LandingSeoTest extends TestCase
 
     public function test_pages_with_own_canonical_do_not_get_a_second_one_from_layout(): void
     {
-        foreach (['/s/blogs', '/s/portfolio', '/s/careers', '/google-review-card'] as $path) {
+        foreach (['/s/blogs', '/s/portfolio', '/s/careers'] as $path) {
             $html = $this->get($path)->assertOk()->getContent();
             $this->assertSame(1, substr_count($html, 'rel="canonical"'), "Canonical ganda di $path");
         }

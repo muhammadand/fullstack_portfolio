@@ -52,7 +52,7 @@ class TopupNavbarTest extends TestCase
         }
     }
 
-    public function test_home_page_hides_topup_and_review_card_but_other_pages_keep_them(): void
+    public function test_topup_is_hidden_on_home_only_and_review_card_everywhere(): void
     {
         $home = $this->get(route('index.company.profile'))->assertOk()->getContent();
         foreach (['data-mobile-topup', 'Top-Up Game', 'href="#google-review-card"', route('landing.google_review_card'), 'Google Review Card Siap Cetak'] as $hidden) {
@@ -61,11 +61,11 @@ class TopupNavbarTest extends TestCase
 
         $blogs = $this->get(route('landing.blogs'))->getContent();
         $this->assertStringContainsString('Top-Up Game', $blogs);
-        $this->assertStringContainsString('Google Review Card Siap Cetak', $blogs);
+        $this->assertStringNotContainsString('Google Review Card', $blogs);
 
-        // Halamannya sendiri tetap bisa dibuka.
         $this->get(route('topup.index'))->assertOk();
-        $this->get(route('landing.google_review_card'))->assertOk();
+        $this->get('/google-review-card')->assertStatus(302)->assertRedirect('/');
+        $this->get('/beli-google-card')->assertStatus(302)->assertRedirect('/');
     }
 
     public function test_home_promos_come_back_when_config_is_turned_off(): void
